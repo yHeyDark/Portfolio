@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Átrio — app de palácio da memória · Derik</title>
+<meta name="description" content="Átrio é um app Android que transforma lugares conhecidos em um palácio da memória. Projeto de UX/UI e desenvolvimento em Flutter, com APK para testar.">
+<meta name="theme-color" content="#FFD23F">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Átrio — app de palácio da memória">
+<meta property="og:description" content="Guarde o que importa onde você já mora.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD23F'/%3E%3Cpath d='M9 26V15a7 7 0 0 1 14 0v11' fill='none' stroke='%2314130F' stroke-width='3.500'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@300;600&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#14130F;--fundo:#F7F6F2;--linha:#E6E3D8;--apoio:#5B5A52;--amarelo:#FFD23F;--tit:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1.0625rem/1.6 Inter,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:4px}
+.miolo{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h2{font:600 clamp(2rem,4.4vw,3.4rem)/1.08 var(--tit);letter-spacing:-.035em;text-wrap:balance;max-width:20ch}
+h2 span{font-weight:300}
+h3{font:600 1.45rem/1.2 var(--tit);letter-spacing:-.02em}
+p{max-width:65ch;text-wrap:pretty}
+.topo{background:var(--amarelo)}
+.barra{display:flex;padding:1.1rem 0}.barra a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;text-decoration:none}.barra a:hover{text-decoration:underline}
+.barra svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.capa{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:3rem;align-items:end}
+.capa>div{padding:clamp(1rem,5vw,4rem) 0 clamp(3rem,7vw,6rem)}
+h1{font:600 clamp(5rem,15vw,11rem)/.9 var(--tit);letter-spacing:-.05em;margin-left:-.04em}
+.tese{font:600 clamp(1.6rem,3.2vw,2.5rem)/1.12 var(--tit);letter-spacing:-.03em;margin-top:1.6rem;max-width:22ch}.tese span{font-weight:300}
+.intro{margin-top:1.2rem;font-size:1.125rem;max-width:52ch}
+.baixar{display:flex;flex-wrap:wrap;gap:.9rem 1.4rem;align-items:center;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 1.8rem;border-radius:999px;background:var(--tinta);color:#fff;font-weight:600;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.btn:hover{transform:translateY(-2px)}
+.tela{display:block;width:100%;height:auto;border:2px solid var(--tinta);border-radius:32px;background:var(--fundo)}
+.capa figure{overflow:hidden;align-self:end;max-width:330px;width:100%;justify-self:end;max-height:600px}.capa .tela{border-bottom:0;border-radius:32px 32px 0 0}
+section{padding:clamp(4rem,9vw,7.5rem) 0}
+.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 5rem;align-items:start}.dois p+p{margin-top:1rem}
+.percurso{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem;margin-top:3.5rem;counter-reset:e}
+.percurso li{counter-increment:e;position:relative}
+.percurso h3{display:flex;align-items:center;gap:.7rem;margin:1.4rem 0 .5rem}
+.percurso h3::before{content:counter(e);flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tinta);color:var(--amarelo);font-size:1.05rem;letter-spacing:0}
+.percurso p{color:var(--apoio);font-size:1rem}.percurso .tela{border-radius:26px;border-width:1.5px}
+.regra{background:var(--tinta);color:#fff}.regra .dois{align-items:center}.regra p{color:#D9D6CB}
+.amostras{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.amostras div{border-radius:24px;padding:1.4rem;min-height:128px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:600;line-height:1.35}.amostras small{font-weight:400;font-size:.95rem}
+.prog{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(2rem,7vw,6rem);align-items:center}
+.lista{list-style:none;margin-top:2rem}.lista li{border-top:1px solid var(--tinta);padding:1.1rem 0}.lista b{display:block;font:600 1.25rem/1.25 var(--tit);letter-spacing:-.015em;margin-bottom:.2rem}.lista li{color:var(--apoio)}.lista b{color:var(--tinta)}
+.fim{background:var(--amarelo)}.fim ul{list-style:none}.fim li{border-top:1.5px solid var(--tinta);padding:.85rem 0}.fim h3{margin-bottom:1rem}
+.instala{margin-top:3rem}
+footer{padding:2rem 0;font-size:.95rem}footer .miolo{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
+@media (max-width:900px){.percurso{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 1.2rem}}
+@media (max-width:760px){.capa,.dois,.prog{grid-template-columns:1fr}.capa{gap:0}.capa>div{padding-bottom:2.5rem}.capa figure{justify-self:center;max-height:420px;max-width:280px}.prog figure{max-width:300px}}
+@media (max-width:520px){.percurso{grid-template-columns:1fr}.percurso .tela{max-width:280px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="miolo">
+    <div class="barra"><a href="../index.html#trabalhos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Portfólio</a></div>
+    <div class="capa">
+      <div>
+        <h1>Átrio</h1>
+        <p class="tese">Guarde o que importa <span>onde você já mora.</span></p>
+        <p class="intro">Um app Android que transforma cômodos e caminhos conhecidos em um palácio da memória. Projeto pessoal, com design e app em Flutter.</p>
+        <div class="baixar"><a class="btn" href="atrio-0.1.1.apk" download>Baixar o APK</a><span>Android, versão 0.1.1, 31 MB. <a href="https://github.com/yHeyDark/portfolio/tree/main/apps/atrio">Código aberto no GitHub</a></span></div>
+      </div>
+      <figure><img class="tela" src="telas/palacios.png" width="780" height="1688" alt="Tela inicial do Átrio com dois palácios: Minha casa e Caminho da escola"></figure>
+    </div>
+  </div>
+</header>
+<main>
+<section>
+  <div class="miolo dois">
+    <h2>Decorar uma lista é difícil. <span>Lembrar da sua casa, não.</span></h2>
+    <div>
+      <p>O método de loci é uma técnica antiga: você imagina um lugar que conhece bem e deixa uma informação em cada ponto dele. Para lembrar, basta passear pelo lugar na ordem.</p>
+      <p>A técnica costuma ser explicada em livros e vídeos, e a pessoa precisa montar tudo de cabeça. O Átrio dá um lugar para montar o palácio, registrar as imagens e treinar o percurso. As categorias iniciais são concurso, escola e uso geral.</p>
+    </div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="miolo">
+    <h2>Do cômodo à lembrança, <span>em quatro passos</span></h2>
+    <ol class="percurso">
+      <li><img class="tela" loading="lazy" src="telas/editor.png" width="780" height="1688" alt="Editor do palácio Minha casa, com as estações porta, sofá, televisão e janela"><h3>Escolha o lugar</h3><p>Cada ponto do lugar é uma estação. A ordem importa, por isso dá para arrastar e reorganizar.</p></li>
+      <li><img class="tela" loading="lazy" src="telas/item.png" width="780" height="1688" alt="Tela da estação A porta, com o item leite e a imagem mental de uma vaca gigante"><h3>Crie a imagem</h3><p>Lugar, item e cena mental ficam em três campos. A dica ensina a técnica na hora do uso.</p></li>
+      <li><img class="tela" loading="lazy" src="telas/percurso.png" width="780" height="1688" alt="Percurso na estação 1, perguntando o que foi guardado na porta"><h3>Percorra</h3><p>Uma estação por tela. A resposta fica escondida até a pessoa tentar lembrar.</p></li>
+      <li><img class="tela" loading="lazy" src="telas/percurso2.png" width="780" height="1688" alt="Resposta revelada, leite, com os botões Errei e Acertei"><h3>Confira</h3><p>A própria pessoa marca se errou ou acertou. O resultado alimenta o progresso.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="regra">
+  <div class="miolo dois">
+    <div>
+      <h2>Amarelo é fundo. <span>Tinta é texto.</span></h2>
+      <p style="margin-top:1.5rem">Uma regra simples segura a identidade: o amarelo nunca vira texto, e o que está escrito sobre ele é sempre escuro. Assim a cor chama atenção sem prejudicar a leitura.</p>
+      <p style="margin-top:1rem">Os títulos juntam dois pesos da Space Grotesk, um forte e um leve. A Inter cuida dos textos e botões. O arco desenhado nos cartões lembra a entrada de um átrio.</p>
+    </div>
+    <div class="amostras">
+      <div style="background:#FFD23F;color:#14130F">Amarelo<small>#FFD23F, destaque e seleção</small></div>
+      <div style="background:#FFF1B8;color:#14130F">Amarelo suave<small>#FFF1B8, apoio</small></div>
+      <div style="background:#F7F6F2;color:#14130F">Fundo<small>#F7F6F2, telas</small></div>
+      <div style="background:#14130F;border:1.5px solid #6b695f">Tinta<small>#14130F, texto e ação principal</small></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="miolo prog">
+    <figure><img class="tela" loading="lazy" src="telas/progresso.png" width="780" height="1688" alt="Tela de progresso com sequência de seis dias, gráfico da semana e itens mais difíceis"></figure>
+    <div>
+      <h2>Progresso que diz <span>o que revisar</span></h2>
+      <ul class="lista">
+        <li><b>Sequência</b>Conta os dias seguidos com pelo menos um percurso. A meta é pequena de propósito: um por dia.</li>
+        <li><b>Itens lembrados</b>Mostra a taxa de acerto dos últimos 7 dias.</li>
+        <li><b>Mais difíceis de lembrar</b>Lista os itens com mais erros e onde eles estão. É o ponto de partida para criar uma imagem melhor.</li>
+        <li><b>Sem conta e sem internet</b>O app pede só o nome. Tudo fica salvo no próprio celular.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="fim">
+  <div class="miolo">
+    <div class="dois">
+      <div><h2>Versão 0.1, <span>pronta para testar</span></h2>
+        <p style="margin-top:1.5rem">É a primeira versão funcional. O próximo passo é testar com mais gente e melhorar a partir disso.</p>
+        <p style="margin-top:1rem">O código é open source, sob a licença MIT: qualquer pessoa pode usar, estudar e modificar.</p>
+        <div class="baixar"><a class="btn" href="atrio-0.1.1.apk" download>Baixar o APK</a><a href="https://github.com/yHeyDark/portfolio/tree/main/apps/atrio">Ver o código no GitHub</a></div>
+      </div>
+      <div><h3>O que vem depois</h3>
+        <ul>
+          <li>Testar com quem estuda para concurso e na escola</li>
+          <li>Dar a opção de esconder a imagem mental no percurso, porque ela pode entregar a resposta</li>
+          <li>Agendar revisões em intervalos crescentes</li>
+          <li>Aceitar foto, áudio e desenho nas estações</li>
+        </ul>
+      </div>
+    </div>
+    <p class="instala">Para instalar, abra o arquivo no celular Android e autorize a instalação pelo navegador. O Android avisa porque o app não vem da Play Store. As telas desta página usam dados de exemplo.</p>
+  </div>
+</section>
+</main>
+<footer><div class="miolo"><a href="../index.html">Derik · UX/UI e web design</a><span>© 2026</span></div></footer>
+</body>
+</html>

@@ -436,6 +436,17 @@ figure{margin:0}
 .resultado td.vazio{color:var(--tinta-2)}
 @media (max-width:960px){.teste{grid-template-columns:1fr}}
 
+.simula{margin-bottom:var(--e8)}
+.simula-nota{margin:var(--e4) 0 0;max-width:68ch;color:var(--tinta-2)}
+.antes-depois{display:grid;grid-template-columns:1fr 1fr;gap:var(--e7);margin-top:var(--e7)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:var(--e4);margin-top:var(--e4)}
+.par figure{margin:0}.par img{display:block;width:100%;height:auto;border:var(--borda);border-radius:18px;background:var(--folha)}
+.par figcaption{margin-top:var(--e3);font-size:.98rem;line-height:1.4}
+.baixe{display:flex;flex-wrap:wrap;gap:var(--e5);align-items:center;justify-content:space-between;margin-top:var(--e7);padding:var(--e5) 0;border-block:2px solid var(--tinta)}
+.baixe p{margin:var(--e2) 0 0;max-width:62ch}.baixe .btn{min-height:56px;text-decoration:none}
+.plano-t{margin-bottom:var(--e6)}
+@media (max-width:860px){.antes-depois{grid-template-columns:1fr}}
+
 /* handoff */
 .handoff{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e8);align-items:start}
 .spec{position:relative;padding:56px 24px 70px 70px;background:var(--folha-clara);border:var(--borda);border-radius:3px;box-shadow:var(--sobrepor);overflow:hidden}

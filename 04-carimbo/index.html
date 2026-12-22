@@ -72,8 +72,8 @@
     <dl class="ficha">
       <dt>Papel</dt><dd>UX/UI designer, projeto pessoal</dd>
       <dt>Tipo</dt><dd>Projeto conceitual de portfólio</dd>
-      <dt>Ferramentas</dt><dd><a href="https://www.figma.com/design/fzD1bY1z0pdrc9f5r3LYhY" target="_blank" rel="noopener">Figma</a>, HTML e CSS, com apoio de IA (Claude)</dd>
-      <dt>Entregas</dt><dd>Pesquisa, jornada, wireframes, design system, telas, plano de teste e handoff</dd>
+      <dt>Ferramentas</dt><dd><a href="https://www.figma.com/design/fzD1bY1z0pdrc9f5r3LYhY" target="_blank" rel="noopener">Figma</a>, HTML, CSS e Flutter, com apoio de IA (Claude)</dd>
+      <dt>Entregas</dt><dd>Pesquisa, jornada, wireframes, design system, telas, avaliação simulada, app Android e handoff. <a href="carimbo-1.0.0.apk" download>Baixar o APK</a> · <a href="https://github.com/yHeyDark/portfolio/tree/main/apps/carimbo">Código aberto</a></dd>
     </dl>
   </div>
 </section>
@@ -692,16 +692,41 @@
 <section class="secao pautada" id="teste" aria-labelledby="t-teste">
   <div class="miolo">
     <div class="secao-cab">
-      <h2 id="t-teste">Plano de teste de usabilidade</h2>
-      <p>O protótipo está pronto para teste. O plano abaixo define o que vou observar e como, para que as próximas iterações sejam guiadas por dados e não por opinião. Os resultados entram aqui depois das sessões.</p>
+      <h2 id="t-teste">Avaliação simulada e teste de usabilidade</h2>
+      <p>Antes de ocupar o tempo de pessoas reais, percorri as cinco tarefas do roteiro no lugar das protopersonas, com apoio de IA. Essa simulação achou três problemas no protótipo, que corrigi no app. Ela não substitui o teste com usuários, que continua planejado abaixo.</p>
     </div>
+    <div class="simula">
+      <h3>O que a simulação encontrou</h3>
+      <p class="deslize mao" aria-hidden="true">deslize a tabela para o lado →</p>
+      <div class="rolagem">
+        <table class="tabela" style="min-width:720px">
+          <caption class="sr">Resultado da avaliação simulada, sem participantes reais</caption>
+          <thead><tr><th scope="col">Tarefa</th><th scope="col">Protótipo, versão 1</th><th scope="col">Gravidade</th><th scope="col">App, versão 2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">T1 Carimbar</th><td>Concluída em 1 toque</td><td>Sem problema</td><td>1 toque, direto na tela Hoje</td></tr>
+            <tr><th scope="row">T2 Adiar</th><td>Concluída em 1 toque, mas só oferece 15 minutos</td><td>Leve</td><td>2 toques: 5, 15 ou 30 minutos, com a hora do novo aviso</td></tr>
+            <tr><th scope="row">T3 Conferir</th><td>Resposta ambígua: a semana tem dois Q e três S</td><td>Séria</td><td>2 toques: “Sim, carimbado às 20:10”</td></tr>
+            <tr><th scope="row">T4 Cadastrar</th><td>Impossível: faltavam o botão de criar e o campo de data</td><td><b>Crítica</b></td><td>Concluída: a consulta pede data</td></tr>
+            <tr><th scope="row">T5 Família</th><td>Concluída em 1 toque</td><td>Sem problema</td><td>1 toque</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="simula-nota">Simulação sem participantes. Os toques foram contados no protótipo e no app. Não há tempo, taxa de sucesso nem nota de satisfação, porque isso só pessoas podem dar.</p>
+      <p class="simula-nota">Usar o app mostrou mais um risco: depois de um carimbo, o próximo lembrete ocupa o mesmo lugar, e um toque duplo registraria a dose errada. Agora o app pergunta antes de carimbar com mais de uma hora de antecedência.</p>
+      <div class="antes-depois">
+        <div><h3>Conferir a semana</h3><div class="par"><figure><img src="telas/v1-caderneta.png" loading="lazy" width="780" height="1688" alt="Versão 1 da Caderneta, com os dias da semana só pela inicial"><figcaption>Versão 1: “ontem” exige contar colunas.</figcaption></figure><figure><img src="telas/v2-caderneta.png" loading="lazy" width="780" height="1688" alt="Versão 2 da Caderneta, com dia e data no topo e a resposta por escrito"><figcaption>Versão 2: dia com data e resposta escrita.</figcaption></figure></div></div>
+        <div><h3>Marcar uma consulta</h3><div class="par"><figure><img src="telas/v1-novo.png" loading="lazy" width="780" height="1688" alt="Versão 1 do cadastro, com o campo Dias e sem data"><figcaption>Versão 1: só dava para repetir por dia.</figcaption></figure><figure><img src="telas/v2-novo.png" loading="lazy" width="780" height="1688" alt="Versão 2 do cadastro de consulta, com o campo Data"><figcaption>Versão 2: o tipo muda os campos.</figcaption></figure></div></div>
+      </div>
+      <div class="baixe"><div><h3>Teste você também</h3><p>A versão 2 é um app de verdade, com avisos na hora e dados guardados só no celular. É um protótipo: não use como único controle de remédios.</p><p>O código é open source, sob a licença MIT. <a href="https://github.com/yHeyDark/portfolio/tree/main/apps/carimbo">Ver o código no GitHub</a></p></div><a class="btn" href="carimbo-1.0.0.apk" download>Baixar o APK</a></div>
+    </div>
+    <h3 class="plano-t">Próxima etapa: teste com pessoas</h3>
     <div class="teste">
       <div class="teste-ficha">
         <span class="carimbo tinta"><b>A realizar</b><small>plano pronto</small></span>
         <h3>Ficha do teste</h3>
         <dl>
           <dt>Objetivo</dt><dd>Ver se pessoas com mais de 60 anos conseguem carimbar, adiar e conferir o histórico sem ajuda, e se o familiar entende os avisos.</dd>
-          <dt>Método</dt><dd>Teste moderado e presencial, com o protótipo do Figma no celular do participante e a técnica de pensar em voz alta.</dd>
+          <dt>Método</dt><dd>Teste moderado e presencial, com o app instalado no celular do participante e a técnica de pensar em voz alta.</dd>
           <dt>Participantes</dt><dd>5 pessoas: 3 com 60 anos ou mais que tomam 2 ou mais remédios por dia, 1 familiar cuidador e 1 adulto com rotina de treino.</dd>
           <dt>Duração</dt><dd>30 minutos por sessão</dd>
           <dt>Métricas</dt><dd>Taxa de sucesso, tempo por tarefa, número de erros, nota de facilidade por tarefa (SEQ, de 1 a 7) e questionário SUS no final.</dd>
@@ -717,21 +742,6 @@
           <li><div><b>Cadastre a consulta com a cardiologista na sexta, às 15h.</b><span>Sucesso: salvar com data e hora corretas.</span></div></li>
           <li><div><b>Você é o filho. Descubra qual remédio a sua mãe ainda não tomou hoje.</b><span>Valida H3. Sucesso: apontar o lembrete atrasado.</span></div></li>
         </ol>
-        <h3>Resultados</h3>
-        <p class="deslize mao" aria-hidden="true">deslize a tabela para o lado →</p>
-        <div class="rolagem">
-          <table class="tabela resultado" style="min-width:560px">
-            <caption class="sr">Tabela de resultados a preencher depois das sessões</caption>
-            <thead><tr><th scope="col">Tarefa</th><th scope="col">Sucesso</th><th scope="col">Tempo médio</th><th scope="col">Erros</th><th scope="col">SEQ</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">T1 Carimbar</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
-              <tr><th scope="row">T2 Adiar</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
-              <tr><th scope="row">T3 Conferir</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
-              <tr><th scope="row">T4 Cadastrar</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
-              <tr><th scope="row">T5 Família</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </div>
   </div>
@@ -806,7 +816,7 @@
     <div class="proximos">
       <h3>Próximos passos</h3>
       <ol>
-        <li>Rodar o teste com 5 participantes e publicar os resultados aqui.</li>
+        <li>Rodar o teste com 5 pessoas e publicar os resultados aqui.</li>
         <li>Criar um modo noturno de alto contraste para os lembretes da noite.</li>
         <li>Permitir cadastrar remédios pela foto da caixa ou da receita.</li>
         <li>Levar o carimbo para o relógio, com um toque só.</li>

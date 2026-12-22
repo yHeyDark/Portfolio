@@ -1,0 +1,7 @@
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/.kotlin/
+**/.idea/
+**/local.properties
+*.iml

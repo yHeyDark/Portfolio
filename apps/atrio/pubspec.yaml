@@ -1,0 +1,31 @@
+name: atrio
+description: Átrio - app de palácio da memória (método de loci).
+publish_to: "none"
+version: 0.1.1+2
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.2.3
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/google_fonts/
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/atrio_icone_1024.png"
+  adaptive_icon_background: "#FFD23F"
+  adaptive_icon_foreground: "assets/icon/atrio_foreground_1024.png"
