@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carimbo — estudo de caso UX/UI · Derik</title>
+<meta name="description" content="Estudo de caso UX/UI de Derik: Carimbo, um app de lembretes para remédios, treinos, consultas e refeições em que cumprir é carimbar. Pesquisa, jornada, wireframes, design system, telas, plano de teste e handoff.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Carimbo — estudo de caso UX/UI">
+<meta property="og:description" content="Um app de lembretes em que cumprir é carimbar.">
+<meta property="og:image" content="https://yheydark.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2C230">
+<link rel="preload" href="fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2C230'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%233440B0' stroke-width='3'/%3E%3Cpath d='M11 16.5l3.5 3.5 7-7' fill='none' stroke='%233440B0' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-remedio" viewBox="0 0 24 24"><g transform="rotate(-35 12 12)"><rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M12 8.5v7"/></g></symbol>
+    <symbol id="i-treino" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+    <symbol id="i-consulta" viewBox="0 0 24 24"><path d="M6 3.5v4.5a4 4 0 0 0 8 0V3.5"/><path d="M10 12v2a5 5 0 0 0 10 0v-2.2"/><circle cx="20" cy="9.8" r="2"/></symbol>
+    <symbol id="i-refeicao" viewBox="0 0 24 24"><path d="M5 3v4a2 2 0 0 0 4 0V3M7 9v12"/><path d="M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.5.7 2.5 2 2.5H17"/></symbol>
+    <symbol id="i-agua" viewBox="0 0 24 24"><path d="M12 3.2s-6 6.4-6 10.8a6 6 0 0 0 12 0c0-4.4-6-10.8-6-10.8z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-carimbo" viewBox="0 0 24 24"><path d="M10 3.5h4a1 1 0 0 1 1 1V8l-1.5 3h-3L9 8V4.5a1 1 0 0 1 1-1z"/><rect x="4" y="11" width="16" height="5" rx="1"/><path d="M6 20h12"/></symbol>
+    <symbol id="i-familia" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></symbol>
+    <symbol id="i-caderneta" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12M9 8h6M9 11h4"/></symbol>
+    <symbol id="i-hoje" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-meio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+    <symbol id="i-exportar" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+  </defs>
+</svg>
+
+<header class="topo">
+  <div class="miolo">
+    <a class="voltar" href="../index.html#trabalhos"><svg class="icone" aria-hidden="true"><use href="#i-voltar"/></svg>Portfólio</a>
+    <nav aria-label="Seções do estudo de caso">
+      <a href="#problema">Problema</a>
+      <a href="#pesquisa">Pesquisa</a>
+      <a href="#jornada">Jornada</a>
+      <a href="#wireframes">Wireframes</a>
+      <a href="#design-system">Design system</a>
+      <a href="#telas">Telas</a>
+      <a href="#teste">Teste</a>
+      <a href="#handoff">Handoff</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- CAPA + REGISTRO -->
+<section class="capa" aria-labelledby="titulo">
+  <div class="miolo">
+    <div class="capa-titulo">
+      <h1 id="titulo"><svg class="icone selo" aria-hidden="true"><use href="#i-carimbo"/></svg>Carimbo</h1>
+      <p class="tese">Um app de lembretes em que cumprir é carimbar, para acabar com a dúvida <em>“será que eu já tomei?”</em></p>
+    </div>
+    <dl class="ficha">
+      <dt>Papel</dt><dd>UX/UI designer, projeto pessoal</dd>
+      <dt>Tipo</dt><dd>Projeto conceitual de portfólio</dd>
+      <dt>Ferramentas</dt><dd><a href="https://www.figma.com/design/fzD1bY1z0pdrc9f5r3LYhY" target="_blank" rel="noopener">Figma</a>, HTML e CSS, com apoio de IA (Claude)</dd>
+      <dt>Entregas</dt><dd>Pesquisa, jornada, wireframes, design system, telas, plano de teste e handoff</dd>
+    </dl>
+  </div>
+</section>
+
+<div class="registro-wrap">
+  <div class="miolo" style="position:relative">
+    <div class="registro" id="registro">
+      <div class="registro-cab">
+        <h2>Registro de hoje</h2>
+        <span class="data" id="data-hoje">Terça, 22 de dezembro</span>
+        <span class="dica mao" aria-hidden="true">experimente: carimbe o próximo<svg viewBox="0 0 40 40"><path d="M6 6c16 2 24 12 24 28"/><path d="M22 27l8 8 7-9"/></svg></span>
+      </div>
+      <table class="tabela-registro">
+        <caption class="sr">Lembretes do dia. Use o botão Carimbar para registrar o que já foi feito.</caption>
+        <thead><tr><th scope="col">Hora</th><th scope="col">Lembrete</th><th scope="col">Detalhe</th><th scope="col" style="text-align:right">Carimbo</th></tr></thead>
+        <tbody id="linhas">
+          <tr data-tipo="agua" data-feito="07:04">
+            <td class="hora">07:00</td>
+            <td class="oque"><span class="estado-proximo">Próximo</span><span class="cat"><svg class="icone" aria-hidden="true"><use href="#i-agua"/></svg><span class="nome">Água ao acordar</span></span></td>
+            <td class="detalhe">1 copo grande</td>
+            <td class="acao"></td>
+          </tr>
+          <tr data-tipo="remedio">
+            <td class="hora">08:00</td>
+            <td class="oque"><span class="estado-proximo">Próximo</span><span class="cat"><svg class="icone" aria-hidden="true"><use href="#i-remedio"/></svg><span class="nome">Losartana 50 mg</span></span></td>
+            <td class="detalhe">1 comprimido, em jejum</td>
+            <td class="acao"></td>
+          </tr>
+          <tr data-tipo="treino">
+            <td class="hora">10:30</td>
+            <td class="oque"><span class="estado-proximo">Próximo</span><span class="cat"><svg class="icone" aria-hidden="true"><use href="#i-treino"/></svg><span class="nome">Caminhada leve</span></span></td>
+            <td class="detalhe">20 minutos na praça</td>
+            <td class="acao"></td>
+          </tr>
+          <tr data-tipo="refeicao">
+            <td class="hora">12:00</td>
+            <td class="oque"><span class="estado-proximo">Próximo</span><span class="cat"><svg class="icone" aria-hidden="true"><use href="#i-refeicao"/></svg><span class="nome">Almoço</span></span></td>
+            <td class="detalhe">Sem sal extra</td>
+            <td class="acao"></td>
+          </tr>
+          <tr data-tipo="consulta">
+            <td class="hora">15:00</td>
+            <td class="oque"><span class="estado-proximo">Próximo</span><span class="cat"><svg class="icone" aria-hidden="true"><use href="#i-consulta"/></svg><span class="nome">Consulta com a cardiologista</span></span></td>
+            <td class="detalhe">Levar os exames de sangue</td>
+            <td class="acao"></td>
+          </tr>
+          <tr data-tipo="remedio">
+            <td class="hora">20:00</td>
+            <td class="oque"><span class="estado-proximo">Próximo</span><span class="cat"><svg class="icone" aria-hidden="true"><use href="#i-remedio"/></svg><span class="nome">Metformina 850 mg</span></span></td>
+            <td class="detalhe">1 comprimido, após o jantar</td>
+            <td class="acao"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="registro-pe">
+        <span id="contagem" aria-live="polite">1 de 6 carimbados</span>
+        <span>Dados fictícios da persona Dona Lurdes, 68 anos</span>
+        <button type="button" id="limpar">Apagar carimbos e recomeçar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="secao" id="problema" aria-labelledby="t-problema" style="border-bottom:var(--borda);margin-top:calc(-1 * var(--e2))">
+  <div class="miolo">
+    <div class="problema">
+      <div class="leitura">
+        <h2 id="t-problema" style="font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:var(--e5)">Lembrar não basta. É preciso ter certeza.</h2>
+        <p>Quem toma vários remédios por dia convive com duas falhas opostas: esquecer uma dose ou tomar a mesma dose duas vezes. O alarme do celular resolve a primeira só pela metade. Ele toca, mas não diz o que é, não diz quanto tomar e não guarda nenhum registro.</p>
+        <p>A mesma dúvida aparece em outras rotinas: o treino da semana, a água ao longo do dia, a consulta marcada há um mês. E quando um familiar ajuda a cuidar, a pergunta passa a ser dele também.</p>
+        <p class="pergunta">Como podemos ajudar pessoas com rotinas de saúde a <span>lembrar na hora certa</span> e a <span>ter certeza do que já fizeram</span>?</p>
+      </div>
+      <div>
+        <h3>Como trabalhei</h3>
+        <ol class="processo">
+          <li><div><strong>Entender</strong><span>Pesquisa desk, comparação de alternativas e protopersonas</span></div></li>
+          <li><div><strong>Definir</strong><span>Jornada da persona principal, dores e pergunta de design</span></div></li>
+          <li><div><strong>Estruturar</strong><span>Arquitetura da informação e fluxo de tomar um remédio</span></div></li>
+          <li><div><strong>Rascunhar</strong><span>Wireframes de baixa fidelidade das três telas principais</span></div></li>
+          <li><div><strong>Sistematizar</strong><span>Tokens, componentes e estados documentados</span></div></li>
+          <li><div><strong>Desenhar</strong><span>Telas finais em alta fidelidade, montadas só com componentes do sistema</span></div></li>
+          <li><div><strong>Validar e especificar</strong><span>Plano de teste de usabilidade e documentação para o time de desenvolvimento</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PESQUISA -->
+<section class="secao pautada" id="pesquisa" aria-labelledby="t-pesquisa">
+  <div class="miolo">
+    <div class="secao-cab">
+      <h2 id="t-pesquisa">O que as pessoas já usam hoje</h2>
+      <p>Antes de desenhar, comparei as soluções que as pessoas já usam para lembrar de remédios e rotinas. Avaliei cada uma por cinco critérios que surgiram da pesquisa desk: avisar na hora, dizer o quê e quanto, registrar o que foi feito, deixar a família acompanhar e ser fácil para quem tem 60 anos ou mais.</p>
+    </div>
+
+    <p class="deslize mao" aria-hidden="true">deslize a tabela para o lado →</p>
+
+    <div class="rolagem">
+      <table class="tabela">
+        <caption class="sr">Comparação das alternativas existentes por critério</caption>
+        <thead>
+          <tr><th scope="col">Alternativa</th><th scope="col">Avisa na hora</th><th scope="col">Diz o quê e quanto</th><th scope="col">Registra o que foi feito</th><th scope="col">Família acompanha</th><th scope="col">Fácil para 60+</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Alarme do celular</th>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim</span></td>
+            <td><span class="marca nao"><svg class="icone"><use href="#i-x"/></svg>Não</span></td>
+            <td><span class="marca nao"><svg class="icone"><use href="#i-x"/></svg>Não</span></td>
+            <td><span class="marca nao"><svg class="icone"><use href="#i-x"/></svg>Não</span></td>
+            <td><span class="marca parcial"><svg class="icone"><use href="#i-meio"/></svg>Em parte</span></td></tr>
+          <tr><th scope="row">Porta-comprimidos semanal</th>
+            <td><span class="marca nao"><svg class="icone"><use href="#i-x"/></svg>Não</span></td>
+            <td><span class="marca parcial"><svg class="icone"><use href="#i-meio"/></svg>Em parte</span></td>
+            <td><span class="marca parcial"><svg class="icone"><use href="#i-meio"/></svg>Em parte</span></td>
+            <td><span class="marca nao"><svg class="icone"><use href="#i-x"/></svg>Não</span></td>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim</span></td></tr>
+          <tr><th scope="row">Anotação em papel</th>
+            <td><span class="marca nao"><svg class="icone"><use href="#i-x"/></svg>Não</span></td>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim</span></td>
+            <td><span class="marca parcial"><svg class="icone"><use href="#i-meio"/></svg>Em parte</span></td>
+            <td><span class="marca nao"><svg class="icone"><use href="#i-x"/></svg>Não</span></td>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim</span></td></tr>
+          <tr><th scope="row">Apps de lembrete genéricos</th>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim</span></td>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim</span></td>
+            <td><span class="marca parcial"><svg class="icone"><use href="#i-meio"/></svg>Em parte</span></td>
+            <td><span class="marca parcial"><svg class="icone"><use href="#i-meio"/></svg>Em parte</span></td>
+            <td><span class="marca nao"><svg class="icone"><use href="#i-x"/></svg>Não</span></td></tr>
+          <tr class="destaque"><th scope="row">Carimbo (proposta)</th>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim</span></td>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim</span></td>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim, com hora</span></td>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Sim, só leitura</span></td>
+            <td><span class="marca sim"><svg class="icone"><use href="#i-check"/></svg>Objetivo central</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota-tabela">Avaliação feita por análise heurística, não por medição. A oportunidade está na coluna do meio: nenhuma alternativa registra o que foi feito de um jeito em que a pessoa confie.</p>
+
+    <div class="personas">
+      <article class="persona principal">
+        <span class="inicial" aria-hidden="true">L</span>
+        <div><h3>Dona Lurdes, 68</h3><p class="papel">Persona principal · aposentada, mora sozinha</p></div>
+        <div class="corpo">
+          <blockquote>“Eu tomo, eu juro que tomo. O problema é lembrar se já tomei.”</blockquote>
+          <dl>
+            <dt>Rotina</dt><dd>Seis remédios por dia para pressão e diabetes, caminhada de manhã e consultas todo mês</dd>
+            <dt>Celular</dt><dd>Usa WhatsApp e alarme. Aumentou a fonte do sistema e não gosta de apps com muitos botões</dd>
+            <dt>Quer</dt><dd>Ter certeza de que tomou e mostrar isso ao médico</dd>
+            <dt>Teme</dt><dd>Tomar dose dupla e perder a autonomia de cuidar de si</dd>
+          </dl>
+        </div>
+      </article>
+      <div class="lado">
+        <article class="persona">
+          <span class="inicial" aria-hidden="true">R</span>
+          <div><h3>Rafael, 34</h3><p class="papel">Filho cuidador, mora em outra cidade</p></div>
+          <div class="corpo">
+            <blockquote>“Não quero vigiar minha mãe. Só quero saber se está tudo bem.”</blockquote>
+            <dl>
+              <dt>Quer</dt><dd>Ser avisado só quando algo atrasar</dd>
+              <dt>Teme</dt><dd>Que a mãe se sinta controlada</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="persona">
+          <span class="inicial" aria-hidden="true">J</span>
+          <div><h3>Júlia, 27</h3><p class="papel">Analista, treina 4 vezes por semana</p></div>
+          <div class="corpo">
+            <blockquote>“Tenho alarme pra água, pra creatina, pro treino… viro refém do celular.”</blockquote>
+            <dl>
+              <dt>Quer</dt><dd>Uma lista só, sem dez alarmes diferentes</dd>
+              <dt>Teme</dt><dd>Abandonar a rotina depois de duas semanas</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p class="rotulo-ficticio">Protopersonas montadas a partir da pesquisa desk. Nomes e falas são ilustrativos e serão revistos depois do teste com usuários.</p>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section class="secao" id="jornada" aria-labelledby="t-jornada">
+  <div class="miolo">
+    <div class="secao-cab">
+      <h2 id="t-jornada">Um mês na vida da Dona Lurdes</h2>
+      <p>A jornada começa na consulta e termina na consulta seguinte. O ponto mais baixo não é esquecer o remédio. É a noite em que ela não sabe se tomou, e a pergunta do médico que ela não consegue responder.</p>
+    </div>
+    <p class="deslize mao" aria-hidden="true">deslize a jornada para o lado →</p>
+    <div class="rolagem">
+      <div class="jornada" role="table" aria-label="Mapa de jornada da Dona Lurdes">
+        <div class="lin" role="rowheader">Fase</div>
+        <div class="fase" role="columnheader">Receita nova<small>sai da consulta</small></div>
+        <div class="fase" role="columnheader">Organiza a semana<small>em casa, com a filha</small></div>
+        <div class="fase" role="columnheader">Hora do remédio<small>todo dia, 4 vezes</small></div>
+        <div class="fase" role="columnheader">“Será que tomei?”<small>à noite</small></div>
+        <div class="fase" role="columnheader">Volta ao médico<small>30 dias depois</small></div>
+
+        <div class="lin" role="rowheader">Faz</div>
+        <div>Recebe dois remédios novos. Agora são seis por dia.</div>
+        <div>Separa os comprimidos no porta-comprimidos e anota os horários num papel.</div>
+        <div>O alarme toca enquanto ela está na cozinha.</div>
+        <div>Não lembra se tomou a metformina depois do jantar.</div>
+        <div>O médico pergunta se ela tomou tudo certo.</div>
+
+        <div class="lin" role="rowheader">Pensa</div>
+        <div class="pensa">“São muitos horários. Vou anotar.”</div>
+        <div class="pensa">“Tomara que eu não troque o da pressão.”</div>
+        <div class="pensa">“Esse alarme é de quê mesmo?”</div>
+        <div class="pensa">“Se eu tomar de novo, faz mal?”</div>
+        <div class="pensa">“Acho que sim… esqueci uns dias.”</div>
+
+        <div class="lin" role="rowheader">Sente</div>
+        <div class="emocao" aria-label="Curva de emoção: começa neutra, cai na organização, sobe um pouco na hora do remédio, chega ao ponto mais baixo na dúvida da noite e fica baixa na consulta. Com o Carimbo, a curva se mantém mais alta e estável.">
+          <svg viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="70" x2="1000" y2="70" stroke="rgba(28,27,25,.18)" stroke-dasharray="4 6"/>
+            <path d="M100 52 C200 52 220 92 300 92 S420 58 500 58 S620 118 700 118 S820 94 900 96" fill="none" stroke="#C8312B" stroke-width="3"/>
+            <path d="M100 52 C200 52 220 62 300 62 S420 40 500 40 S620 46 700 46 S820 30 900 28" fill="none" stroke="#3440B0" stroke-width="3" stroke-dasharray="8 6"/>
+            <g fill="#C8312B"><circle cx="100" cy="52" r="6"/><circle cx="300" cy="92" r="6"/><circle cx="500" cy="58" r="6"/><circle cx="700" cy="118" r="6"/><circle cx="900" cy="96" r="6"/></g>
+            <g fill="#FFFBEA" stroke="#3440B0" stroke-width="2.5"><circle cx="300" cy="62" r="5"/><circle cx="500" cy="40" r="5"/><circle cx="700" cy="46" r="5"/><circle cx="900" cy="28" r="5"/></g>
+            <text x="712" y="133" font-family="Kalam, cursive" font-size="17" fill="#C8312B">hoje</text>
+            <text x="760" y="22" font-family="Kalam, cursive" font-size="17" fill="#3440B0">com o Carimbo</text>
+          </svg>
+        </div>
+
+        <div class="lin" role="rowheader">Dores</div>
+        <div class="dor">Letra difícil e horários diferentes para cada remédio</div>
+        <div class="dor">Depende de outra pessoa para organizar</div>
+        <div class="dor">O alarme não diz qual remédio nem quanto</div>
+        <div class="dor">Nenhum registro confiável. Risco de dose dupla</div>
+        <div class="dor">Não tem como mostrar o que tomou</div>
+
+        <div class="lin" role="rowheader">Oportunidades</div>
+        <div class="opo">Cadastro guiado em poucos passos, com sugestão de horários</div>
+        <div class="opo">Cor e formato do comprimido no cadastro</div>
+        <div class="opo">Alerta em tela cheia com nome, dose e desenho</div>
+        <div class="opo">Carimbo com hora e caderneta da semana</div>
+        <div class="opo">Caderneta do mês em PDF e aviso à família</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARQUITETURA -->
+<section class="secao pautada" id="arquitetura" aria-labelledby="t-ai">
+  <div class="miolo">
+    <div class="secao-cab">
+      <h2 id="t-ai">Quatro abas e um único gesto</h2>
+      <p>A arquitetura foi desenhada para que a tarefa mais frequente, carimbar, aconteça sem navegar. Ela pode ser feita na própria notificação, no alerta em tela cheia ou na aba Hoje. Todo o resto fica a no máximo dois toques.</p>
+    </div>
+    <div class="ai">
+      <div>
+        <h3>Mapa do app</h3>
+        <ul class="mapa">
+          <li><span class="no"><svg class="icone" aria-hidden="true"><use href="#i-hoje"/></svg>Hoje</span><ul><li>Próximo lembrete</li><li>Lista do dia</li><li>Carimbar · Adiar · Pular</li><li>Novo lembrete</li></ul></li>
+          <li><span class="no"><svg class="icone" aria-hidden="true"><use href="#i-caderneta"/></svg>Caderneta</span><ul><li>Semana</li><li>Mês</li><li>Levar para a consulta (PDF)</li></ul></li>
+          <li><span class="no"><svg class="icone" aria-hidden="true"><use href="#i-familia"/></svg>Família</span><ul><li>Convidar familiar</li><li>Avisos de atraso</li><li>O que cada um vê</li></ul></li>
+          <li><span class="no"><svg class="icone" aria-hidden="true"><use href="#i-ajustes"/></svg>Ajustes</span><ul><li>Tamanho do texto</li><li>Som e vibração</li><li>Alto contraste</li><li>Como funciona o carimbo</li></ul></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fluxo: tomar um remédio</h3>
+        <ol class="fluxo">
+          <li><span class="ponto">1</span><strong>Notificação na hora marcada</strong>Com nome e dose. Já dá para carimbar direto dela.</li>
+          <li><span class="ponto">2</span><strong>Alerta em tela cheia</strong>Abre se a pessoa tocar na notificação ou se ela insistir por 5 minutos.</li>
+          <li><span class="ponto decisao"><span>?</span></span><strong>O que a pessoa faz?</strong>
+            <div class="ramos"><span>Carimbar: tomei</span><span>Adiar 5, 15 ou 30 min</span><span>Pular, com motivo</span></div></li>
+          <li><span class="ponto">3</span><strong>Registro na caderneta</strong>Com a hora real. Dá para desfazer por 10 segundos.</li>
+          <li><span class="ponto decisao"><span>!</span></span><strong>30 minutos sem carimbo</strong>
+            <div class="ramos"><span class="r">Avisa o familiar, se ela permitiu</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WIREFRAMES -->
+<section class="secao" id="wireframes" aria-labelledby="t-wf">
+  <div class="miolo">
+    <div class="secao-cab">
+      <h2 id="t-wf">Wireframes antes de cor</h2>
+      <p>Comecei em baixa fidelidade para acertar a hierarquia e a lógica sem discutir estética. Cada tela tem uma única ação principal, e cada decisão abaixo foi registrada para não ser refeita na alta fidelidade.</p>
+    </div>
+    <div class="wf-area wf">
+      <figure class="wf-item">
+        <div class="celular" aria-hidden="true"><div class="tela"><span class="ilha"></span><div class="status"><span>9:41</span><i></i></div>
+          <div class="wf-c">
+            <div class="wf-t">Bom dia, Lurdes</div>
+            <div class="wf-l" style="width:60%"></div>
+            <div class="wf-b" style="padding:calc(12 * var(--p));display:flex;flex-direction:column;gap:calc(8 * var(--p))">
+              <div class="wf-t">próximo</div><div class="wf-t g">10:30</div><div class="wf-l g" style="width:80%"></div><div class="wf-l" style="width:55%"></div>
+              <div class="wf-btn">[ CARIMBAR ]</div>
+            </div>
+            <div class="wf-row"><div class="wf-t">07:00</div><div class="wf-l"></div><i></i></div>
+            <div class="wf-row"><div class="wf-t">08:00</div><div class="wf-l"></div><i></i></div>
+            <div class="wf-row"><div class="wf-t">12:00</div><div class="wf-l"></div><i></i></div>
+            <div class="wf-row"><div class="wf-t">15:00</div><div class="wf-l"></div><i></i></div>
+            <div class="wf-tab"><i></i><i></i><i></i><i></i></div>
+          </div></div></div>
+        <figcaption>
+          <h3>Hoje</h3>
+          <ol>
+            <li>O próximo lembrete vem destacado e maior do que os outros. A pessoa não precisa procurar.</li>
+            <li>A hora fica numa coluna própria, alinhada, para leitura rápida de cima para baixo.</li>
+            <li>Na primeira versão usei cards separados. Troquei por linhas contínuas, que leem como uma lista de papel e ocupam menos altura.</li>
+          </ol>
+        </figcaption>
+      </figure>
+      <figure class="wf-item">
+        <div class="celular" aria-hidden="true"><div class="tela"><span class="ilha"></span><div class="status"><span>9:41</span><i></i></div>
+          <div class="wf-c">
+            <div class="wf-t">(sino) hora do remédio</div>
+            <div class="wf-t" style="font-size:calc(64 * var(--p))">08:00</div>
+            <div class="wf-l g" style="width:85%"></div>
+            <div class="wf-l" style="width:60%"></div>
+            <div class="wf-x" style="height:calc(120 * var(--p));margin-top:calc(8 * var(--p))"></div>
+            <div class="wf-t" style="font-size:calc(14 * var(--p))">desenho do comprimido + caixa</div>
+            <div style="margin-top:auto;display:flex;flex-direction:column;gap:calc(8 * var(--p))">
+              <div class="wf-btn" style="height:calc(60 * var(--p))">[ CARIMBAR: TOMEI ]</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(8 * var(--p))"><div class="wf-btn" style="background:none">adiar</div><div class="wf-btn" style="background:none">pular</div></div>
+            </div>
+          </div></div></div>
+        <figcaption>
+          <h3>Alerta</h3>
+          <ol>
+            <li>A tela inteira é sobre um único remédio: hora, nome, dose e como ele é.</li>
+            <li>O desenho do comprimido ajuda a reconhecer em vez de lembrar (heurística 6).</li>
+            <li>Adiar e Pular ficam visíveis, mas com menos peso do que Carimbar.</li>
+          </ol>
+        </figcaption>
+      </figure>
+      <figure class="wf-item">
+        <div class="celular" aria-hidden="true"><div class="tela"><span class="ilha"></span><div class="status"><span>9:41</span><i></i></div>
+          <div class="wf-c">
+            <div class="wf-t">← novo lembrete</div>
+            <div class="wf-t" style="font-size:calc(14 * var(--p))">tipo</div>
+            <div style="display:flex;gap:calc(6 * var(--p));flex-wrap:wrap"><span class="wf-b" style="width:calc(80 * var(--p));height:calc(30 * var(--p));border-radius:99px"></span><span class="wf-b" style="width:calc(70 * var(--p));height:calc(30 * var(--p));border-radius:99px;background:none"></span><span class="wf-b" style="width:calc(84 * var(--p));height:calc(30 * var(--p));border-radius:99px;background:none"></span><span class="wf-b" style="width:calc(60 * var(--p));height:calc(30 * var(--p));border-radius:99px;background:none"></span></div>
+            <div class="wf-t" style="font-size:calc(14 * var(--p))">nome</div><div class="wf-b" style="height:calc(46 * var(--p));background:none"></div>
+            <div class="wf-t" style="font-size:calc(14 * var(--p))">quanto</div><div class="wf-b" style="height:calc(46 * var(--p));background:none"></div>
+            <div class="wf-t" style="font-size:calc(14 * var(--p))">horário e dias</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(8 * var(--p))"><div class="wf-b" style="height:calc(46 * var(--p));background:none"></div><div class="wf-b" style="height:calc(46 * var(--p));background:none"></div></div>
+            <div class="wf-t" style="font-size:calc(14 * var(--p))">avisar a família?</div><div class="wf-b" style="height:calc(46 * var(--p));background:none"></div>
+            <div class="wf-btn" style="margin-top:auto">[ SALVAR ]</div>
+          </div></div></div>
+        <figcaption>
+          <h3>Novo lembrete</h3>
+          <ol>
+            <li>Um formulário só, em ordem natural de fala: o quê, quanto, quando e quem avisar.</li>
+            <li>O tipo vem primeiro porque muda os campos seguintes. Consulta pede endereço, remédio pede dose.</li>
+            <li>Rótulos ficam sempre visíveis, acima do campo, e nunca somem dentro dele.</li>
+          </ol>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section class="secao amarela" id="design-system" aria-labelledby="t-ds">
+  <div class="miolo">
+    <div class="secao-cab">
+      <h2 id="t-ds">A caderneta como sistema</h2>
+      <p>A metáfora virou regra: o amarelo da caderneta como base, a folha creme para ler, o preto da pauta para o texto e um único azul de carimbo para tudo que é ação ou está feito. O vermelho aparece só para atraso. Todas as combinações de texto passam no nível AA de contraste.</p>
+    </div>
+
+    <div class="ds-grade">
+      <div class="ds-bloco">
+        <h3>Cores <small>contraste do texto sobre cada cor</small></h3>
+        <div class="cores">
+          <div class="cor"><div class="am" style="background:#F2C230">Aa<span style="font-size:.9rem">10,3:1</span></div><div class="info"><b>Cartão</b><code>#F2C230</code><br>Cabeçalhos e alerta</div></div>
+          <div class="cor"><div class="am" style="background:#FBF3D6">Aa<span style="font-size:.9rem">15,5:1</span></div><div class="info"><b>Folha</b><code>#FBF3D6</code><br>Fundo de leitura</div></div>
+          <div class="cor"><div class="am" style="background:#1C1B19;color:#F2C230">Aa<span style="font-size:.9rem">10,3:1</span></div><div class="info"><b>Tinta</b><code>#1C1B19</code><br>Texto e pauta</div></div>
+          <div class="cor"><div class="am" style="background:#3440B0;color:#FFFBEA">Aa<span style="font-size:.9rem">8,4:1</span></div><div class="info"><b>Carimbo</b><code>#3440B0</code><br>Ação e feito</div></div>
+          <div class="cor"><div class="am" style="background:#C8312B;color:#FFFBEA">Aa<span style="font-size:.9rem">4,8:1</span></div><div class="info"><b>Atraso</b><code>#C8312B</code><br>Só para atraso</div></div>
+          <div class="cor"><div class="am" style="background:#5A5344;color:#FBF3D6">Aa<span style="font-size:.9rem">6,9:1</span></div><div class="info"><b>Tinta 2</b><code>#5A5344</code><br>Texto de apoio</div></div>
+        </div>
+      </div>
+
+      <div class="ds-bloco">
+        <h3>Tipografia <small>mínimo de 17 px no app</small></h3>
+        <div class="fontes">
+          <div class="fonte"><div class="aa" style="font-family:var(--texto);font-weight:700">Aa</div><b>Atkinson Hyperlegible</b><span>Texto e interface. Feita para pessoas com baixa visão, com letras que não se confundem (I, l, 1).</span></div>
+          <div class="fonte"><div class="aa" style="font-family:var(--cond);font-weight:800">Aa</div><b>Barlow Condensed</b><span>Horários, títulos e carimbos. Condensada como o cabeçalho de uma tabela impressa.</span></div>
+        </div>
+        <div class="escala">
+          <div><code>Hora destaque<br>40 / 700</code><span class="x" style="font-family:var(--cond);font-weight:800;font-size:2.4rem;line-height:1">10:30</span></div>
+          <div><code>Título<br>34 / 800</code><span class="x" style="font-family:var(--cond);font-weight:800;font-size:2rem;line-height:1">Terça, 22 de dez.</span></div>
+          <div><code>Nome do lembrete<br>22 / 700</code><span class="x" style="font-weight:700;font-size:1.35rem">Losartana 50 mg</span></div>
+          <div><code>Corpo<br>17 / 400</code><span class="x" style="font-size:1.0625rem">1 comprimido, em jejum</span></div>
+          <div><code>Apoio<br>15 / 400</code><span class="x" style="font-size:.94rem;color:var(--tinta-2)">Carimbado às 08:04</span></div>
+        </div>
+      </div>
+
+      <div class="ds-bloco">
+        <h3>Espaçamento e grid <small>base de 4 px</small></h3>
+        <div class="espacos" aria-label="Escala de espaçamento: 4, 8, 12, 16, 24, 32, 48 e 64 pixels">
+          <div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:48px;height:48px"></i>48</div><div><i style="width:64px;height:64px"></i>64</div>
+        </div>
+        <div class="grid-demo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p style="margin:var(--e3) 0 0;font-size:.95rem">Celular: 4 colunas, margens de 16 px e gutter de 8 px. A pauta de 8 px alinha o texto à linha de base. Alvos de toque com no mínimo 56 px de altura, acima dos 44 px recomendados, pensando em mãos com tremor.</p>
+      </div>
+
+      <div class="ds-bloco">
+        <h3>Ícones <small>traço de 1,75 px, cantos arredondados</small></h3>
+        <div class="icones-demo">
+          <div><svg class="icone"><use href="#i-remedio"/></svg>Remédio</div>
+          <div><svg class="icone"><use href="#i-treino"/></svg>Treino</div>
+          <div><svg class="icone"><use href="#i-consulta"/></svg>Consulta</div>
+          <div><svg class="icone"><use href="#i-refeicao"/></svg>Refeição</div>
+          <div><svg class="icone"><use href="#i-agua"/></svg>Água</div>
+          <div><svg class="icone"><use href="#i-sino"/></svg>Alerta</div>
+          <div><svg class="icone"><use href="#i-hoje"/></svg>Hoje</div>
+          <div><svg class="icone"><use href="#i-caderneta"/></svg>Caderneta</div>
+          <div><svg class="icone"><use href="#i-familia"/></svg>Família</div>
+          <div><svg class="icone"><use href="#i-ajustes"/></svg>Ajustes</div>
+          <div><svg class="icone"><use href="#i-carimbo"/></svg>Carimbo</div>
+          <div><svg class="icone"><use href="#i-exportar"/></svg>Exportar</div>
+        </div>
+        <p style="margin:var(--e3) 0 0;font-size:.95rem">A categoria nunca depende só do ícone. Ele vem sempre acompanhado do nome, e não tem uma cor diferente para cada tipo.</p>
+      </div>
+
+      <div class="ds-bloco inteiro">
+        <h3>Linha de lembrete <small>componente principal, 5 estados</small></h3>
+        <div class="comp-linhas">
+          <div class="comp-linha proximo"><span class="est">Próximo</span><span class="h">10:30</span><span class="n">Caminhada leve<small>20 minutos na praça</small></span><button class="btn" type="button" tabindex="-1"><svg class="icone" aria-hidden="true"><use href="#i-carimbo"/></svg>Carimbar</button></div>
+          <div class="comp-linha"><span class="est">Pendente</span><span class="h">12:00</span><span class="n">Almoço<small>Sem sal extra</small></span><button class="btn btn-carimbar-mini" type="button" tabindex="-1">Carimbar</button></div>
+          <div class="comp-linha feito"><span class="est">Feito</span><span class="h">08:00</span><span class="n">Losartana 50 mg<small>1 comprimido</small></span><span class="carimbo" style="--r:-6deg"><b>Tomei</b><small>08:04</small></span></div>
+          <div class="comp-linha atrasado"><span class="est" style="color:var(--atraso)">Atrasado</span><span class="h">20:00</span><span class="n">Metformina 850 mg<small>Há 35 min · família avisada</small></span><button class="btn" type="button" tabindex="-1" style="--bg:var(--atraso)">Carimbar</button></div>
+          <div class="comp-linha pulado"><span class="est">Pulado</span><span class="h">10:30</span><span class="n">Caminhada leve<small>Motivo: chuva</small></span><span class="carimbo tinta" style="--r:4deg"><b>Pulei</b><small>10:41</small></span></div>
+        </div>
+      </div>
+
+      <div class="ds-bloco">
+        <h3>Botões <small>estados</small></h3>
+        <div class="botoes-demo">
+          <span class="est">Primário</span><div class="fila"><button class="btn" type="button" tabindex="-1">Carimbar</button><button class="btn press-demo" type="button" tabindex="-1">Pressionado</button></div>
+          <span class="est">Foco</span><div class="fila"><button class="btn foco-demo" type="button" tabindex="-1">Carimbar</button></div>
+          <span class="est">Secundário</span><div class="fila"><button class="btn sec" type="button" tabindex="-1">Adiar 15 min</button></div>
+          <span class="est">Desativado</span><div class="fila"><button class="btn" type="button" disabled tabindex="-1">Salvar</button></div>
+        </div>
+      </div>
+
+      <div class="ds-bloco">
+        <h3>Carimbos <small>um verbo para cada tipo</small></h3>
+        <div class="carimbos-demo">
+          <span class="carimbo" style="--r:-7deg"><b>Tomei</b><small>08:04</small></span>
+          <span class="carimbo" style="--r:5deg"><b>Treinei</b><small>10:52</small></span>
+          <span class="carimbo" style="--r:-3deg"><b>Comi</b><small>12:20</small></span>
+          <span class="carimbo" style="--r:6deg"><b>Bebi</b><small>07:04</small></span>
+          <span class="carimbo" style="--r:-5deg"><b>Fui</b><small>15:10</small></span>
+          <span class="carimbo tinta" style="--r:3deg"><b>Pulei</b><small>motivo</small></span>
+        </div>
+        <p style="margin:var(--e4) 0 0;font-size:.95rem">O carimbo usa o verbo da própria pessoa. “Tomei” confirma uma ação, e “Concluído” só confirmaria um status do sistema. A hora registrada é a hora real do toque.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TELAS FINAIS -->
+<section class="secao pautada" id="telas" aria-labelledby="t-telas">
+  <div class="miolo">
+    <div class="secao-cab">
+      <h2 id="t-telas">Telas finais</h2>
+      <p>As telas usam só componentes do sistema. A mesma linha de lembrete aparece em Hoje, na Caderneta e na Família, e por isso o que a pessoa aprende numa tela vale para as outras.</p>
+    </div>
+  </div>
+  <div class="miolo telas-wrap" style="padding-inline:var(--margem) 0;max-width:calc(var(--max) + (100vw - var(--max)) / 2)">
+    <p class="deslize mao" aria-hidden="true">deslize para ver as 5 telas →</p>
+    <div class="celulares telas-finais" tabindex="0" aria-label="Telas finais do app.">
+
+      <figure class="celular-bloco">
+        <div class="celular"><div class="tela" role="img" aria-label="Tela Hoje: próximo lembrete Caminhada leve às 10:30 com botão Carimbar, e lista do dia com Água e Losartana já carimbados.">
+          <span class="ilha"></span><div class="status" style="background:var(--cartao)"><span>9:41</span><i></i></div>
+          <div class="app-cab">
+            <div class="ola">Bom dia, Lurdes</div>
+            <p class="tit">Terça, 22 de dez.</p>
+            <div class="prog"><span class="bolinhas"><b class="f"></b><b class="f"></b><b></b><b></b><b></b><b></b></span>2 de 6 carimbados</div>
+          </div>
+          <div class="app-corpo">
+            <div class="proximo-app">
+              <div class="q">Próximo · em 12 min</div>
+              <div class="h">10:30</div>
+              <div class="n">Caminhada leve</div>
+              <div class="d">20 minutos na praça</div>
+              <div class="app-btn"><svg class="icone"><use href="#i-carimbo"/></svg>Carimbar</div>
+            </div>
+            <div class="app-lista">
+              <div class="t">Hoje</div>
+              <div class="linha-app feito"><span class="hh">07:00</span><span class="nn">Água ao acordar<small>1 copo</small></span><span class="mini">Bebi</span></div>
+              <div class="linha-app feito"><span class="hh">08:00</span><span class="nn">Losartana 50 mg<small>1 comprimido</small></span><span class="mini">Tomei</span></div>
+              <div class="linha-app"><span class="hh">12:00</span><span class="nn">Almoço<small>Sem sal extra</small></span><span class="vazio"></span></div>
+              <div class="linha-app"><span class="hh">15:00</span><span class="nn">Cardiologista<small>Levar exames</small></span><span class="vazio"></span></div>
+            </div>
+          </div>
+          <div class="tabbar"><span class="on"><svg class="icone"><use href="#i-hoje"/></svg>Hoje</span><span><svg class="icone"><use href="#i-caderneta"/></svg>Caderneta</span><span><svg class="icone"><use href="#i-familia"/></svg>Família</span><span><svg class="icone"><use href="#i-ajustes"/></svg>Ajustes</span></div>
+        </div></div>
+        <figcaption><strong>Hoje</strong><span>O próximo lembrete vem com contagem regressiva. O progresso aparece como bolinhas, em vez de porcentagem.</span></figcaption>
+      </figure>
+
+      <figure class="celular-bloco">
+        <div class="celular"><div class="tela alerta" role="img" aria-label="Alerta em tela cheia: hora do remédio, 08:00, Losartana 50 mg, 1 comprimido em jejum, comprimido branco redondo, botões Carimbar tomei, Adiar 15 min e Pular.">
+          <span class="ilha"></span><div class="status"><span>8:00</span><i></i></div>
+          <div class="alerta-corpo">
+            <div class="q"><svg class="icone"><use href="#i-sino"/></svg>Hora do remédio</div>
+            <div class="h">08:00</div>
+            <div class="n">Losartana 50 mg</div>
+            <div class="d">1 comprimido, em jejum</div>
+            <div class="pilula">
+              <svg viewBox="0 0 56 40" aria-hidden="true"><ellipse cx="28" cy="22" rx="20" ry="13" fill="#fff" stroke="#1C1B19" stroke-width="1.5"/><ellipse cx="28" cy="19" rx="20" ry="13" fill="#fff" stroke="#1C1B19" stroke-width="1.5"/><path d="M14 19h28" stroke="#1C1B19" stroke-width="1.5"/></svg>
+              <span><b>Branco e redondo</b><br>Caixa azul, na gaveta da cozinha</span>
+            </div>
+            <div class="app-btn"><svg class="icone"><use href="#i-carimbo"/></svg>Carimbar: tomei</div>
+            <div class="app-par"><div class="app-btn sec">Adiar 15 min</div><div class="app-btn sec">Pular</div></div>
+          </div>
+        </div></div>
+        <figcaption><strong>Alerta</strong><span>Ocupa a tela toda e insiste a cada 5 minutos. A descrição física do comprimido evita trocas.</span></figcaption>
+      </figure>
+
+      <figure class="celular-bloco">
+        <div class="celular"><div class="tela" role="img" aria-label="Formulário Novo lembrete: tipo Remédio selecionado, nome Sinvastatina 20 mg sendo digitado, quantidade 1 comprimido, horário 21:00 todos os dias, aviso ao Rafael após 30 minutos, botão Salvar lembrete.">
+          <span class="ilha"></span><div class="status" style="background:var(--cartao)"><span>9:41</span><i></i></div>
+          <div class="app-voltar"><svg class="icone"><use href="#i-voltar"/></svg><p class="tit">Novo lembrete</p></div>
+          <div class="form-app">
+            <div class="rot" style="margin-top:0">Tipo</div>
+            <div class="chips">
+              <span class="chip on"><svg class="icone"><use href="#i-remedio"/></svg>Remédio</span>
+              <span class="chip"><svg class="icone"><use href="#i-treino"/></svg>Treino</span>
+              <span class="chip"><svg class="icone"><use href="#i-consulta"/></svg>Consulta</span>
+              <span class="chip"><svg class="icone"><use href="#i-refeicao"/></svg>Refeição</span>
+              <span class="chip"><svg class="icone"><use href="#i-agua"/></svg>Água</span>
+            </div>
+            <div class="rot">Nome do remédio</div>
+            <div class="campo foco">Sinvastatina 20 mg<span class="cursor"></span></div>
+            <div class="rot">Quanto tomar</div>
+            <div class="campo">1 comprimido</div>
+            <div class="rot">Horário e dias</div>
+            <div class="campo-par"><div class="campo">21:00</div><div class="campo" style="font-size:calc(16 * var(--p))">Todo dia</div></div>
+            <div class="rot">Avisar a família se atrasar</div>
+            <div class="campo" style="font-size:calc(16 * var(--p));justify-content:space-between">Rafael · após 30 min <svg class="icone" style="width:calc(20 * var(--p));height:calc(20 * var(--p))"><use href="#i-familia"/></svg></div>
+            <div class="app-btn" style="margin-top:calc(16 * var(--p))">Salvar lembrete</div>
+          </div>
+        </div></div>
+        <figcaption><strong>Novo lembrete</strong><span>O campo em foco ganha borda azul e halo. Os rótulos ficam fora do campo e o teclado numérico abre no horário.</span></figcaption>
+      </figure>
+
+      <figure class="celular-bloco">
+        <div class="celular"><div class="tela" role="img" aria-label="Caderneta da semana: grade com remédios nas linhas e dias nas colunas, carimbos azuis nos dias cumpridos e um esquecimento na quinta à noite. Resumo de 23 de 28 carimbados e botão Levar para a consulta.">
+          <span class="ilha"></span><div class="status" style="background:var(--cartao)"><span>9:41</span><i></i></div>
+          <div class="app-cab"><div class="ola">16 a 22 de dezembro</div><p class="tit">Caderneta</p></div>
+          <div class="app-corpo">
+            <div class="grade-sem">
+              <span class="r"></span><span class="c">Q</span><span class="c">Q</span><span class="c">S</span><span class="c">S</span><span class="c">D</span><span class="c">S</span><span class="c hj">T</span>
+              <span class="r">Losartana<br>08:00</span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span>
+              <span class="r">Metformina<br>20:00</span><span><i></i></span><span><i class="x"></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><em></em></span>
+              <span class="r">Caminhada<br>10:30</span><span><i></i></span><span><i></i></span><span><em style="border-style:solid;border-color:var(--tinta)"></em></span><span><i></i></span><span><i></i></span><span><i></i></span><span><em></em></span>
+              <span class="r">Sinvastatina<br>21:00</span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><em></em></span>
+            </div>
+            <div class="resumo-sem"><b>23 de 28 carimbados</b>1 esquecido: metformina, quinta à noite</div>
+            <div class="app-btn sec"><svg class="icone"><use href="#i-exportar"/></svg>Levar para a consulta</div>
+          </div>
+          <div class="tabbar"><span><svg class="icone"><use href="#i-hoje"/></svg>Hoje</span><span class="on"><svg class="icone"><use href="#i-caderneta"/></svg>Caderneta</span><span><svg class="icone"><use href="#i-familia"/></svg>Família</span><span><svg class="icone"><use href="#i-ajustes"/></svg>Ajustes</span></div>
+        </div></div>
+        <figcaption><strong>Caderneta</strong><span>A resposta para “será que tomei?” está a um toque. O PDF do mês responde à pergunta do médico.</span></figcaption>
+      </figure>
+
+      <figure class="celular-bloco">
+        <div class="celular"><div class="tela" role="img" aria-label="Tela Família na visão do Rafael: aviso de que a metformina das 20:00 está sem carimbo há 30 minutos, com botão Ligar para Lurdes, e resumo de 5 de 6 carimbados hoje.">
+          <span class="ilha"></span><div class="status" style="background:var(--cartao)"><span>20:31</span><i></i></div>
+          <div class="app-cab"><div class="ola">Você acompanha</div><p class="tit">Família</p></div>
+          <div class="app-corpo">
+            <div class="familiar"><span class="av">L</span><div><b>Lurdes (mãe)</b><small>Hoje: 5 de 6 carimbados</small></div></div>
+            <div class="aviso-app"><svg class="icone"><use href="#i-aviso"/></svg><div><b>Metformina das 20:00 sem carimbo</b><span>Há 30 minutos. Pode ser só esquecimento.</span></div></div>
+            <div class="app-btn"><svg class="icone"><use href="#i-telefone"/></svg>Ligar para Lurdes</div>
+            <div class="app-lista">
+              <div class="t">Hoje</div>
+              <div class="linha-app feito"><span class="hh">15:00</span><span class="nn">Cardiologista</span><span class="mini">Fui</span></div>
+              <div class="linha-app"><span class="hh">20:00</span><span class="nn">Metformina</span><span class="mini v">Atraso</span></div>
+            </div>
+            <p style="font-size:calc(13 * var(--p));color:var(--tinta-2);margin:calc(10 * var(--p)) 0 0">Você vê só os carimbos. Quem decide o que compartilhar é a Lurdes.</p>
+          </div>
+          <div class="tabbar"><span><svg class="icone"><use href="#i-hoje"/></svg>Hoje</span><span><svg class="icone"><use href="#i-caderneta"/></svg>Caderneta</span><span class="on"><svg class="icone"><use href="#i-familia"/></svg>Família</span><span><svg class="icone"><use href="#i-ajustes"/></svg>Ajustes</span></div>
+        </div></div>
+        <figcaption><strong>Família</strong><span>O aviso sugere uma ação gentil, ligar, em vez de alarmar. Assim o cuidado não vira vigilância.</span></figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- HEURÍSTICAS -->
+<section class="secao" id="heuristicas" aria-labelledby="t-heur">
+  <div class="miolo">
+    <div class="secao-cab">
+      <h2 id="t-heur">As 10 heurísticas de Nielsen no Carimbo</h2>
+      <p>Usei as heurísticas como checklist durante o desenho e depois como revisão das telas finais. Cada uma tem pelo menos uma decisão concreta associada.</p>
+    </div>
+    <ol class="heur">
+      <li><span class="num">1</span><div><b>Visibilidade do status do sistema</b><p>O carimbo registra a hora real e o cabeçalho mostra quantos lembretes já foram carimbados.</p></div></li>
+      <li><span class="num">2</span><div><b>Correspondência com o mundo real</b><p>A metáfora da caderneta e do carimbo, com verbos da própria pessoa: tomei, comi, fui.</p></div></li>
+      <li><span class="num">3</span><div><b>Controle e liberdade</b><p>Dá para desfazer o carimbo por 10 segundos, e pular pede um motivo, não uma justificativa.</p></div></li>
+      <li><span class="num">4</span><div><b>Consistência e padrões</b><p>Um único azul para agir e a mesma linha de lembrete em todas as abas. A barra de abas segue o padrão do sistema.</p></div></li>
+      <li><span class="num">5</span><div><b>Prevenção de erros</b><p>Se a pessoa tenta carimbar a mesma dose de novo, o app mostra quando ela já tomou antes de registrar.</p></div></li>
+      <li><span class="num">6</span><div><b>Reconhecer em vez de lembrar</b><p>O alerta mostra o formato e a cor do comprimido e onde ele fica guardado.</p></div></li>
+      <li><span class="num">7</span><div><b>Flexibilidade e eficiência</b><p>Quem já sabe o que fazer carimba direto da notificação, sem abrir o app.</p></div></li>
+      <li><span class="num">8</span><div><b>Estética e design minimalista</b><p>Uma ação principal por tela e só três cores trabalhando.</p></div></li>
+      <li><span class="num">9</span><div><b>Ajudar a reconhecer e corrigir erros</b><p>“Carimbou sem querer? Desfazer.” O atraso também diz o que fazer, e não só que algo deu errado.</p></div></li>
+      <li><span class="num">10</span><div><b>Ajuda e documentação</b><p>Dicas aparecem no primeiro uso, e em Ajustes há uma página curta explicando como funciona o carimbo.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- TESTE -->
+<section class="secao pautada" id="teste" aria-labelledby="t-teste">
+  <div class="miolo">
+    <div class="secao-cab">
+      <h2 id="t-teste">Plano de teste de usabilidade</h2>
+      <p>O protótipo está pronto para teste. O plano abaixo define o que vou observar e como, para que as próximas iterações sejam guiadas por dados e não por opinião. Os resultados entram aqui depois das sessões.</p>
+    </div>
+    <div class="teste">
+      <div class="teste-ficha">
+        <span class="carimbo tinta"><b>A realizar</b><small>plano pronto</small></span>
+        <h3>Ficha do teste</h3>
+        <dl>
+          <dt>Objetivo</dt><dd>Ver se pessoas com mais de 60 anos conseguem carimbar, adiar e conferir o histórico sem ajuda, e se o familiar entende os avisos.</dd>
+          <dt>Método</dt><dd>Teste moderado e presencial, com o protótipo do Figma no celular do participante e a técnica de pensar em voz alta.</dd>
+          <dt>Participantes</dt><dd>5 pessoas: 3 com 60 anos ou mais que tomam 2 ou mais remédios por dia, 1 familiar cuidador e 1 adulto com rotina de treino.</dd>
+          <dt>Duração</dt><dd>30 minutos por sessão</dd>
+          <dt>Métricas</dt><dd>Taxa de sucesso, tempo por tarefa, número de erros, nota de facilidade por tarefa (SEQ, de 1 a 7) e questionário SUS no final.</dd>
+          <dt>Hipóteses</dt><dd>H1: a metáfora do carimbo é entendida sem explicação. H2: o alerta em tela cheia reduz a dúvida sobre qual remédio tomar. H3: o familiar entende o aviso de atraso sem ver dados de saúde.</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Tarefas</h3>
+        <ol class="tarefas">
+          <li><div><b>Você acabou de tomar a losartana. Registre isso no app.</b><span>Valida H1. Sucesso: carimbar sem ajuda em até 20 segundos.</span></div></li>
+          <li><div><b>O lembrete tocou, mas você está na rua. Deixe para daqui a 15 minutos.</b><span>Sucesso: encontrar Adiar e escolher 15 minutos.</span></div></li>
+          <li><div><b>Descubra se você tomou a metformina ontem à noite.</b><span>Valida a caderneta. Sucesso: responder certo em até 30 segundos.</span></div></li>
+          <li><div><b>Cadastre a consulta com a cardiologista na sexta, às 15h.</b><span>Sucesso: salvar com data e hora corretas.</span></div></li>
+          <li><div><b>Você é o filho. Descubra qual remédio a sua mãe ainda não tomou hoje.</b><span>Valida H3. Sucesso: apontar o lembrete atrasado.</span></div></li>
+        </ol>
+        <h3>Resultados</h3>
+        <p class="deslize mao" aria-hidden="true">deslize a tabela para o lado →</p>
+        <div class="rolagem">
+          <table class="tabela resultado" style="min-width:560px">
+            <caption class="sr">Tabela de resultados a preencher depois das sessões</caption>
+            <thead><tr><th scope="col">Tarefa</th><th scope="col">Sucesso</th><th scope="col">Tempo médio</th><th scope="col">Erros</th><th scope="col">SEQ</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">T1 Carimbar</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
+              <tr><th scope="row">T2 Adiar</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
+              <tr><th scope="row">T3 Conferir</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
+              <tr><th scope="row">T4 Cadastrar</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
+              <tr><th scope="row">T5 Família</th><td class="vazio">a preencher</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HANDOFF -->
+<section class="secao" id="handoff" aria-labelledby="t-handoff">
+  <div class="miolo">
+    <div class="secao-cab">
+      <h2 id="t-handoff">Handoff para o desenvolvimento</h2>
+      <p>Para evitar retrabalho na implementação, cada componente sai com medidas, tokens, estados e comportamento escritos. Abaixo está a especificação da linha de lembrete no estado Próximo, do jeito que ela deve ser entregue. O <a href="https://www.figma.com/design/fzD1bY1z0pdrc9f5r3LYhY" target="_blank" rel="noopener">arquivo no Figma</a> tem os componentes, as telas e as medidas completas.</p>
+    </div>
+    <div class="handoff">
+      <div>
+        <div class="spec" aria-label="Especificação da linha de lembrete no estado Próximo, com medidas em pixels">
+          <div style="position:relative">
+            <div class="spec-alvo">
+              <span class="h">10:30</span>
+              <span class="n">Caminhada leve<small>20 minutos na praça</small></span>
+              <button class="btn" type="button" tabindex="-1"><svg class="icone" aria-hidden="true"><use href="#i-carimbo"/></svg>Carimbar</button>
+            </div>
+            <span class="medida h oculta-m" style="left:16px;width:72px;top:-24px"><span>72</span></span>
+            <span class="medida h oculta-m" style="left:88px;width:16px;bottom:-24px"><span>16</span></span>
+            <span class="medida v" style="left:-30px;top:0;bottom:0"><span>96 mín.</span></span>
+            <span class="medida v oculta-m" style="right:-30px;top:calc(50% - 28px);height:56px"><span>56</span></span>
+            <span class="medida h" style="right:0;width:16px;bottom:-24px"><span>16</span></span>
+          </div>
+          <div class="spec-notas">
+            <div><b>Tipografia</b>Hora em Barlow Condensed 700, 36 px. Nome em Atkinson 700, 20/24. Detalhe em Atkinson 400, 16/22, tinta 2.</div>
+            <div><b>Cor</b>Fundo da folha #FBF3D6, borda tinta 1,5 px. Botão carimbo #3440B0, que escurece para #27318C ao pressionar.</div>
+            <div><b>Interação</b>Ao tocar, o carimbo pousa em 500 ms, com escala de 1,6 para 1. Com movimento reduzido, aparece direto.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Tokens</h3>
+        <div class="rolagem">
+          <table class="tabela tokens" style="min-width:0">
+            <thead><tr><th scope="col">Token</th><th scope="col">Valor</th></tr></thead>
+            <tbody>
+              <tr><td><code>cor/carimbo</code></td><td><span class="chipcor" style="background:#3440B0"></span>#3440B0</td></tr>
+              <tr><td><code>cor/atraso</code></td><td><span class="chipcor" style="background:#C8312B"></span>#C8312B</td></tr>
+              <tr><td><code>cor/cartao</code></td><td><span class="chipcor" style="background:#F2C230"></span>#F2C230</td></tr>
+              <tr><td><code>espaco/linha-v</code></td><td>24 px</td></tr>
+              <tr><td><code>alvo/minimo</code></td><td>56 px</td></tr>
+              <tr><td><code>raio/botao</code></td><td>999 px</td></tr>
+              <tr><td><code>texto/minimo</code></td><td>17 px</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="comportamento">
+          <li><b>Notificação</b>Repete a cada 5 minutos, no máximo 3 vezes. Depois disso, a linha passa para Atrasado.</li>
+          <li><b>Família</b>Avisa depois de 30 minutos sem carimbo. O tempo é ajustável e o aviso só existe se a pessoa autorizou.</li>
+          <li><b>Acessibilidade</b>Acompanha a fonte do sistema até 200%. O leitor de tela anuncia: “Losartana 50 mg, 8 horas, não carimbado, botão Carimbar”.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section class="fecho" aria-labelledby="t-fecho">
+  <div class="miolo">
+    <div>
+      <h2 id="t-fecho">O que aprendi</h2>
+      <ul class="aprend">
+        <li><b>O problema real era confiança, não memória.</b>Um lembrete que só avisa resolve metade. A outra metade é a prova de que a pessoa fez, e foi isso que virou o centro do produto.</li>
+        <li><b>A acessibilidade guiou a estética.</b>A fonte, o tamanho dos alvos e o contraste foram decididos pela Dona Lurdes. A caderneta deu a esses limites uma cara própria.</li>
+        <li><b>Codar os componentes revelou estados esquecidos.</b>Ao escrever o HTML e o CSS desta página, precisei definir os estados Pulado e Atrasado, que não estavam nos rascunhos.</li>
+      </ul>
+    </div>
+    <div class="proximos">
+      <h3>Próximos passos</h3>
+      <ol>
+        <li>Rodar o teste com 5 participantes e publicar os resultados aqui.</li>
+        <li>Criar um modo noturno de alto contraste para os lembretes da noite.</li>
+        <li>Permitir cadastrar remédios pela foto da caixa ou da receita.</li>
+        <li>Levar o carimbo para o relógio, com um toque só.</li>
+      </ol>
+      <p style="margin:var(--e5) 0 0"><a class="btn" href="../index.html#trabalhos" style="text-decoration:none"><svg class="icone" aria-hidden="true"><use href="#i-voltar"/></svg>Voltar ao portfólio</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <a href="../index.html">Derik · UX/UI e web design</a>
+    <small>Projeto conceitual. Personas, nomes e dados são fictícios.</small>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

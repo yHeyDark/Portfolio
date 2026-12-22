@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Norte — Arquitetura & Interiores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#ecebe6; --papel-2:#e1dfd8; --grafite:#141414; --cinza:#5e5d58; --linha:rgba(20,20,20,.16);
+    --terra:#8a4f33; --sans:'Instrument Sans',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--papel);color:var(--grafite);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1320px,94vw);margin-inline:auto}
+  .serif{font-family:var(--serif);font-weight:400}
+
+  header{position:fixed;inset:0 0 auto;z-index:30;mix-blend-mode:difference;color:#fff}
+  nav{display:flex;justify-content:space-between;align-items:center;height:80px;font-size:.92rem;font-weight:500}
+  .logo{font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+  .logo sup{font-family:var(--serif);text-transform:none;font-style:italic;font-weight:400;font-size:.95rem;margin-left:.2rem}
+  .nav-links{display:flex;gap:2.4rem}
+  .nav-links a{position:relative;overflow:hidden;display:inline-block}
+  .nav-links a span{display:inline-block;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+  .nav-links a span::after{content:attr(data-t);position:absolute;left:0;top:100%}
+  .nav-links a:hover span{transform:translateY(-100%)}
+  .clock{font-variant-numeric:tabular-nums}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 40px;position:relative}
+  .hero h1{font-weight:500;font-size:clamp(3.4rem,11.5vw,11rem);line-height:.86;letter-spacing:-.055em}
+  .hero h1 .serif{font-style:italic;letter-spacing:-.03em}
+  .hero h1 .line{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+  .hero h1 .line > span{display:inline-block;transform:translateY(105%);animation:up 1.1s cubic-bezier(.7,0,.2,1) forwards}
+  .hero h1 .line:nth-child(2) > span{animation-delay:.12s}
+  .hero h1 .line:nth-child(3) > span{animation-delay:.24s}
+  @keyframes up{to{transform:none}}
+  .hero-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3.4rem;padding-top:1.4rem;border-top:1px solid var(--linha);font-size:.92rem;color:var(--cinza)}
+  .hero-foot strong{display:block;color:var(--grafite);font-weight:500}
+  .scroll-cue{display:flex;align-items:center;gap:.6rem;justify-self:end;color:var(--grafite)}
+  .scroll-cue i{width:1px;height:38px;background:var(--grafite);position:relative;overflow:hidden}
+  .scroll-cue i::after{content:"";position:absolute;inset:0;background:var(--papel);animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+
+  /* FEATURED */
+  .featured{position:relative;height:88vh;min-height:520px;overflow:hidden;background:#cfc6b8}
+  .featured svg{position:absolute;inset:0;width:100%;height:110%;will-change:transform}
+  .featured::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(20,18,15,.7));pointer-events:none}
+  .featured-cap{z-index:1;position:absolute;left:3vw;bottom:3vw;right:3vw;display:flex;justify-content:space-between;align-items:end;color:#f5f3ee}
+  .featured-cap h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4.6rem);line-height:1}
+  .featured-cap span{font-size:.9rem}
+
+  section{padding:140px 0}
+  .label{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--cinza);display:flex;gap:.8rem;align-items:center}
+  .label::before{content:"";width:8px;height:8px;background:var(--terra);border-radius:50%}
+
+  /* MANIFESTO */
+  .manifesto{display:grid;grid-template-columns:1fr 2.4fr;gap:4rem}
+  .manifesto p.big{font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1.12;letter-spacing:-.03em;font-weight:400}
+  .manifesto p.big .serif{font-style:italic;color:var(--terra)}
+  .manifesto .w{opacity:.15;transition:opacity .4s}
+  .manifesto .w.on{opacity:1}
+
+  /* PROJECTS LIST */
+  .proj-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:3rem;gap:2rem;flex-wrap:wrap}
+  .proj-head h2{font-size:clamp(2.6rem,6vw,5.4rem);font-weight:500;letter-spacing:-.05em;line-height:.9}
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap}
+  .filters button{border:1px solid var(--linha);background:none;padding:.55rem 1.1rem;border-radius:999px;font:500 .88rem var(--sans);cursor:pointer;color:var(--grafite);transition:.25s}
+  .filters button:hover{border-color:var(--grafite)}
+  .filters button.on{background:var(--grafite);color:var(--papel);border-color:var(--grafite)}
+  .proj-list{list-style:none;border-top:1px solid var(--linha)}
+  .proj{display:grid;grid-template-columns:70px 2.2fr 1.2fr 1fr 40px;align-items:center;gap:1rem;padding:2rem 0;border-bottom:1px solid var(--linha);cursor:pointer;position:relative;transition:padding .45s cubic-bezier(.7,0,.2,1),color .3s,opacity .4s}
+  .proj .num{font-size:.85rem;color:var(--cinza)}
+  .proj h3{font-size:clamp(1.6rem,3.2vw,2.8rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+  .proj .meta{color:var(--cinza);font-size:.92rem}
+  .proj .arr{font-size:1.4rem;transition:transform .4s}
+  .proj:hover{padding-left:1.4rem}
+  .proj:hover .arr{transform:rotate(-45deg)}
+  .proj:hover h3{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+  .proj.hide{display:none}
+  .preview{position:fixed;top:0;left:0;width:340px;height:240px;pointer-events:none;z-index:20;border-radius:4px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .3s,transform .3s}
+  .preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .preview svg{width:100%;height:100%;display:block}
+
+  /* NUMBERS */
+  .numbers{background:var(--grafite);color:var(--papel)}
+  .numbers .label{color:#a9a7a0}
+  .num-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4rem;border-top:1px solid rgba(236,235,230,.2)}
+  .num-grid div{padding:2.2rem 2rem 0 0}
+  .num-grid div + div{padding-left:2rem;border-left:1px solid rgba(236,235,230,.2)}
+  .num-grid strong{font-size:clamp(3rem,6vw,5.6rem);font-weight:500;letter-spacing:-.05em;line-height:1;display:block}
+  .num-grid span{color:#a9a7a0;font-size:.95rem}
+
+  /* SERVICES */
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+  .services h2{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:500;letter-spacing:-.05em;line-height:.95;position:sticky;top:120px}
+  .services h2 .serif{font-style:italic;color:var(--terra)}
+  .svc{border-top:1px solid var(--linha);padding:2rem 0}
+  .svc button{all:unset;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;font-size:1.6rem;font-weight:500;letter-spacing:-.03em}
+  .svc button:focus-visible{outline:2px solid var(--terra);outline-offset:6px}
+  .svc button::after{content:"+";font-family:var(--serif);font-size:2rem;transition:transform .4s}
+  .svc.open button::after{transform:rotate(45deg)}
+  .svc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.7,0,.2,1)}
+  .svc.open .body{grid-template-rows:1fr}
+  .svc .body > div{overflow:hidden}
+  .svc .body p{color:var(--cinza);padding-top:1rem;max-width:44ch}
+
+  /* CONTACT */
+  .contact{background:var(--papel-2)}
+  .contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem}
+  .contact h2{font-size:clamp(3rem,8vw,7.4rem);font-weight:500;letter-spacing:-.055em;line-height:.88}
+  .contact h2 .serif{font-style:italic}
+  .contact a.mail{display:inline-block;margin-top:2.4rem;font-size:1.4rem;border-bottom:1px solid currentColor;padding-bottom:.2rem}
+  .contact a.mail:hover{color:var(--terra)}
+  form{display:grid;gap:1.6rem;align-content:start}
+  .f{position:relative}
+  .f input,.f textarea,.f select{width:100%;background:none;border:0;border-bottom:1px solid var(--linha);padding:1.4rem 0 .6rem;font:inherit;font-size:1.05rem;color:var(--grafite);outline:none;resize:none;transition:border-color .3s}
+  .f input:focus,.f textarea:focus,.f select:focus{border-color:var(--grafite)}
+  .f label{position:absolute;left:0;top:1.3rem;color:var(--cinza);pointer-events:none;transition:.25s}
+  .f input:focus + label,.f input:not(:placeholder-shown) + label,.f textarea:focus + label,.f textarea:not(:placeholder-shown) + label{top:0;font-size:.78rem}
+  .f select{appearance:none;cursor:pointer}
+  .send{justify-self:start;display:inline-flex;align-items:center;gap:.8rem;background:var(--grafite);color:var(--papel);border:0;padding:1.1rem 1.8rem;border-radius:999px;font:500 1rem var(--sans);cursor:pointer;transition:background .3s,gap .3s}
+  .send:hover{background:var(--terra);gap:1.2rem}
+  .ok{font-size:.95rem;color:var(--terra);min-height:1.4em}
+
+  footer{padding:30px 0;font-size:.85rem;color:var(--cinza)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .hero-foot{grid-template-columns:1fr 1fr}
+    .scroll-cue{display:none}
+    .manifesto,.services,.contact-grid{grid-template-columns:1fr;gap:2rem}
+    .services h2{position:static}
+    .proj{grid-template-columns:44px 1fr 30px}
+    .proj .meta{display:none}
+    .num-grid{grid-template-columns:1fr 1fr}
+    .num-grid div:nth-child(3){padding-left:0;border-left:0}
+    .preview{display:none}
+    section{padding:90px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .line>span{transform:none}.reveal{opacity:1;transform:none}.manifesto .w{opacity:1}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">Atelier Norte<sup>arq.</sup></a>
+    <div class="nav-links">
+      <a href="#projetos"><span data-t="Projetos">Projetos</span></a>
+      <a href="#estudio"><span data-t="Estúdio">Estúdio</span></a>
+      <a href="#servicos"><span data-t="Serviços">Serviços</span></a>
+      <a href="#contato"><span data-t="Contato">Contato</span></a>
+    </div>
+    <span class="clock" id="clock">Porto Alegre — 00:00</span>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <h1>
+        <span class="line"><span>Espaços que</span></span>
+        <span class="line"><span><span class="serif">respiram</span> luz</span></span>
+        <span class="line"><span>e silêncio.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <div><strong>Arquitetura residencial</strong>Casas, refúgios e retrofits</div>
+        <div><strong>Interiores</strong>Do mobiliário à iluminação</div>
+        <div><strong>Fundado em 2011</strong>Equipe de 14 pessoas</div>
+        <a href="#projetos" class="scroll-cue">Ver projetos <i></i></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="featured" id="featured">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" id="parallax" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cdbb"/><stop offset="1" stop-color="#b9a993"/></linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2622"/><stop offset="1" stop-color="#46403a"/></linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <circle cx="1240" cy="230" r="110" fill="#efe6d6" opacity=".7"/>
+      <path d="M0 640 Q400 580 800 620 T1600 600 V900 H0Z" fill="#8f8270"/>
+      <rect x="380" y="360" width="840" height="300" fill="#f1ede6"/>
+      <rect x="380" y="330" width="900" height="34" fill="#2a2622"/>
+      <rect x="440" y="410" width="360" height="250" fill="url(#shade)"/>
+      <rect x="440" y="410" width="360" height="250" fill="#9c5b3c" opacity=".18"/>
+      <rect x="860" y="410" width="290" height="140" fill="#3a3530"/>
+      <line x1="620" y1="410" x2="620" y2="660" stroke="#f1ede6" stroke-width="4"/>
+      <rect x="1220" y="470" width="190" height="190" fill="#d8d0c3"/>
+      <rect x="300" y="660" width="1200" height="20" fill="#5e564c"/>
+      <path d="M0 720 Q400 690 800 720 T1600 710 V900 H0Z" fill="#6f6556"/>
+      <g fill="#4b5a3a"><ellipse cx="250" cy="600" rx="90" ry="140"/><ellipse cx="1480" cy="610" rx="70" ry="110"/></g>
+      <rect x="0" y="770" width="1600" height="130" fill="#57503f" opacity=".6"/>
+    </svg>
+    <div class="featured-cap"><h2>Casa Pedra Alta</h2><span>Gramado, RS · 2025 · 420 m²</span></div>
+  </div>
+
+  <section id="estudio">
+    <div class="wrap manifesto">
+      <span class="label">Estúdio</span>
+      <p class="big" id="manifesto">Acreditamos que a boa arquitetura não grita. Ela <span class="serif">acolhe</span>, envelhece bem e deixa a natureza entrar. Cada projeto começa com escuta: o terreno, a luz do fim da tarde e a forma como você vive.</p>
+    </div>
+  </section>
+
+  <section id="projetos" style="padding-top:0">
+    <div class="wrap">
+      <div class="proj-head reveal">
+        <h2>Projetos<br><span class="serif" style="font-style:italic;font-weight:400">selecionados</span></h2>
+        <div class="filters">
+          <button class="on" data-f="todos">Todos</button>
+          <button data-f="residencial">Residencial</button>
+          <button data-f="interiores">Interiores</button>
+          <button data-f="comercial">Comercial</button>
+        </div>
+      </div>
+      <ul class="proj-list">
+        <li class="proj reveal" data-cat="residencial" data-c1="#b8a58c" data-c2="#3b342d"><span class="num">01</span><h3>Casa Pedra Alta</h3><span class="meta">Residencial · Gramado</span><span class="meta">2025</span><span class="arr">→</span></li>
+        <li class="proj reveal" data-cat="interiores" data-c1="#d8c9b4" data-c2="#9c5b3c"><span class="num">02</span><h3>Apartamento Ateliê</h3><span class="meta">Interiores · São Paulo</span><span class="meta">2024</span><span class="arr">→</span></li>
+        <li class="proj reveal" data-cat="comercial" data-c1="#a7b0a0" data-c2="#26302a"><span class="num">03</span><h3>Café Moinho</h3><span class="meta">Comercial · Curitiba</span><span class="meta">2024</span><span class="arr">→</span></li>
+        <li class="proj reveal" data-cat="residencial" data-c1="#c9bfae" data-c2="#555048"><span class="num">04</span><h3>Refúgio Litoral</h3><span class="meta">Residencial · Garopaba</span><span class="meta">2023</span><span class="arr">→</span></li>
+        <li class="proj reveal" data-cat="interiores" data-c1="#e2d6c4" data-c2="#6e4a36"><span class="num">05</span><h3>Loft Bonfim</h3><span class="meta">Interiores · Porto Alegre</span><span class="meta">2023</span><span class="arr">→</span></li>
+        <li class="proj reveal" data-cat="comercial" data-c1="#b5b0a8" data-c2="#1e1e1e"><span class="num">06</span><h3>Galeria Vão</h3><span class="meta">Comercial · Florianópolis</span><span class="meta">2022</span><span class="arr">→</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="numbers">
+    <div class="wrap">
+      <span class="label">Em números</span>
+      <div class="num-grid">
+        <div><strong data-n="140">0</strong><span>projetos entregues</span></div>
+        <div><strong data-n="15">0</strong><span>anos de estúdio</span></div>
+        <div><strong data-n="9">0</strong><span>prêmios nacionais</span></div>
+        <div><strong data-n="98" data-s="%">0</strong><span>clientes que indicam</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap services">
+      <h2 class="reveal">Do primeiro<br>croqui à <span class="serif">última</span> luminária.</h2>
+      <div>
+        <div class="svc open reveal"><button aria-expanded="true">Arquitetura</button><div class="body"><div><p>Estudos de implantação, anteprojeto, projeto executivo e acompanhamento de obra, com foco em conforto térmico e materiais locais.</p></div></div></div>
+        <div class="svc reveal"><button aria-expanded="false">Interiores</button><div class="body"><div><p>Layout, marcenaria sob medida, curadoria de mobiliário e arte. Ambientes que parecem ter sempre existido.</p></div></div></div>
+        <div class="svc reveal"><button aria-expanded="false">Retrofit</button><div class="body"><div><p>Damos nova vida a construções existentes, preservando a memória e atualizando a infraestrutura.</p></div></div></div>
+        <div class="svc reveal"><button aria-expanded="false">Paisagismo</button><div class="body"><div><p>Jardins com espécies nativas, pensados junto da arquitetura desde o primeiro traço.</p></div></div></div>
+        <div style="border-top:1px solid var(--linha)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+
+        <h2>Vamos<br><span class="serif">conversar?</span></h2>
+        <a class="mail" href="#contato">ola@ateliernorte.arq</a>
+        <p style="margin-top:2rem;color:var(--cinza)">R. Fernando Gomes, 88 — Moinhos de Vento<br>Porto Alegre, RS</p>
+      </div>
+      <form class="reveal" id="form">
+        <div class="f"><input id="nome" placeholder=" " required><label for="nome">Seu nome</label></div>
+        <div class="f"><input id="email" type="email" placeholder=" " required><label for="email">E-mail</label></div>
+        <div class="f"><select id="tipo" aria-label="Tipo de projeto"><option>Tipo de projeto</option><option>Residencial</option><option>Interiores</option><option>Comercial</option><option>Retrofit</option></select></div>
+        <div class="f"><textarea id="msg" rows="3" placeholder=" "></textarea><label for="msg">Conte um pouco sobre a ideia</label></div>
+        <button class="send">Enviar mensagem <span>→</span></button>
+        <p class="ok" id="ok" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Atelier Norte</span><span>Projeto conceitual de portfólio</span><span>Instagram · Behance · LinkedIn</span></div></footer>
+
+<div class="preview" id="preview"></div>
+
+<script>
+  // relógio
+  const clock=document.getElementById('clock');
+  const tick=()=>clock.textContent='Porto Alegre — '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+  tick();setInterval(tick,30000);
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+
+  // parallax
+  const feat=document.getElementById('featured'),px=document.getElementById('parallax');
+  addEventListener('scroll',()=>{const r=feat.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){px.style.transform=`translateY(${(r.top/innerHeight)*-60}px)`}},{passive:true});
+
+  // manifesto palavra por palavra
+  const man=document.getElementById('manifesto');
+  man.innerHTML=man.innerHTML.replace(/(<span class="serif">[^<]+<\/span>|[^\s<]+)/g,'<span class="w">$1</span>');
+  const words=[...man.querySelectorAll('.w')];
+  addEventListener('scroll',()=>{const r=man.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const k=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<k))},{passive:true});
+
+  // preview que segue o cursor
+  const prev=document.getElementById('preview');
+  const art=(a,b,seed)=>`<svg viewBox="0 0 340 240" preserveAspectRatio="none"><rect width="340" height="240" fill="${a}"/><rect x="${40+seed*10}" y="70" width="${180-seed*8}" height="130" fill="${b}"/><rect x="${200-seed*6}" y="${50+seed*4}" width="110" height="150" fill="#f1ede6" opacity=".85"/><rect x="0" y="200" width="340" height="40" fill="${b}" opacity=".5"/><circle cx="${280-seed*20}" cy="40" r="18" fill="#f1ede6" opacity=".7"/></svg>`;
+  let mx=0,my=0,cx=0,cy=0;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  (function loop(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;prev.style.left=cx+'px';prev.style.top=cy+'px';requestAnimationFrame(loop)})();
+  document.querySelectorAll('.proj').forEach((p,i)=>{
+    p.addEventListener('mouseenter',()=>{prev.innerHTML=art(p.dataset.c1,p.dataset.c2,i%5);prev.classList.add('on')});
+    p.addEventListener('mouseleave',()=>prev.classList.remove('on'));
+  });
+
+  // filtros
+  document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='todos'&&p.dataset.cat!==b.dataset.f));
+  });
+
+  // contadores
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.n,s=el.dataset.s||'';let t0;
+    const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);cio.unobserve(el)}),{threshold:.5});
+  document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+
+  // acordeão
+  document.querySelectorAll('.svc button').forEach(b=>b.onclick=()=>{const s=b.parentElement,open=!s.classList.contains('open');s.classList.toggle('open',open);b.setAttribute('aria-expanded',open)});
+
+  // formulário (demo)
+  document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent='Obrigado! Respondemos em até 2 dias úteis.';e.target.reset()};
+</script>
+<!-- volta ao portfólio + chegada vinda do jornal -->
+<a href="../index.html" class="volta-portfolio" style="position:fixed;left:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;background:#1d1b18;color:#e3dccd;font:500 .85rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transition:transform .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">← Voltar ao portfólio</a>
+<script>
+(() => {
+  let vindo = null;
+  try { vindo = sessionStorage.getItem('vindo-do-jornal'); sessionStorage.removeItem('vindo-do-jornal'); } catch {}
+  if (!vindo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('div');
+  c.setAttribute('aria-hidden', 'true');
+  c.style.cssText = 'position:fixed;inset:0;z-index:200;background:#1d1b18;clip-path:inset(0);transition:clip-path .8s cubic-bezier(.7,0,.2,1) .15s;pointer-events:none';
+  document.body.appendChild(c);
+  requestAnimationFrame(() => requestAnimationFrame(() => { c.style.clipPath = 'inset(0 0 100% 0)'; }));
+  setTimeout(() => c.remove(), 1400);
+})();
+</script>
+</body>
+</html>

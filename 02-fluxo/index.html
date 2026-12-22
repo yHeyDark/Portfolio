@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluxo — Seu dinheiro, finalmente organizado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0c0b; --bg-2:#121614; --card:#171c19; --line:rgba(255,255,255,.09);
+    --txt:#eef3ef; --mute:#9ba8a0; --lima:#c8f44a; --lima-2:#9fd11f; --coral:#ff7a59; --azul:#7cc4ff;
+    --head:'Space Grotesk',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1200px,92vw);margin-inline:auto}
+  h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.02;font-weight:500}
+
+  /* glow bg */
+  .glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none}
+
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,12,11,.7);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:.6rem;font-family:var(--head);font-weight:700;font-size:1.35rem}
+  .logo i{width:28px;height:28px;border-radius:9px;background:var(--lima);display:grid;place-items:center}
+  .logo i::after{content:"";width:12px;height:12px;border:3px solid var(--bg);border-radius:50%;border-right-color:transparent;transform:rotate(45deg)}
+  .nav-links{display:flex;gap:2rem;font-size:.93rem;color:var(--mute);font-weight:500}
+  .nav-links a:hover{color:var(--txt)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:12px;font-weight:700;font-size:.93rem;border:0;cursor:pointer;font-family:var(--body);transition:transform .2s,box-shadow .2s,background .2s}
+  .btn-lima{background:var(--lima);color:#0a0c0b}
+  .btn-lima:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}
+  .btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+  .btn-ghost:hover{background:#1f2622}
+
+  /* HERO */
+  .hero{position:relative;padding:90px 0 110px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative}
+  .pill{display:inline-flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);padding:.4rem .9rem .4rem .45rem;border-radius:999px;font-size:.85rem;color:var(--mute)}
+  .pill b{background:var(--lima);color:#0a0c0b;padding:.15rem .55rem;border-radius:999px;font-size:.75rem}
+  .hero h1{font-size:clamp(2.8rem,6.6vw,5.6rem);margin:1.4rem 0}
+  .hero h1 .hl{color:var(--lima);position:relative;white-space:nowrap}
+  .hero p{font-size:1.15rem;color:var(--mute);max-width:32rem}
+  .hero-cta{display:flex;gap:.8rem;margin-top:2.2rem;flex-wrap:wrap}
+  .trust{display:flex;align-items:center;gap:1rem;margin-top:2.6rem;color:var(--mute);font-size:.9rem}
+  .avatars{display:flex}
+  .avatars span{width:36px;height:36px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#0a0c0b}
+  .avatars span:first-child{margin-left:0}
+
+  /* PHONE */
+  .phone-stage{position:relative;display:grid;place-items:center;min-height:600px}
+  .phone{width:300px;height:610px;border-radius:46px;background:#050605;border:1px solid #2a312d;padding:12px;box-shadow:0 50px 100px -30px rgba(0,0,0,.8),inset 0 0 0 2px #1a1f1c;position:relative;z-index:2;animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-14px)}}
+  .screen{height:100%;border-radius:36px;background:var(--bg-2);padding:22px 18px;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+  .notch{width:96px;height:26px;background:#050605;border-radius:999px;margin:-10px auto 4px}
+  .scr-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--mute)}
+  .saldo{font-family:var(--head);font-size:2.3rem;font-weight:500;letter-spacing:-.03em}
+  .saldo small{font-size:1rem;color:var(--mute)}
+  .delta{font-size:.8rem;color:var(--lima)}
+  .chart{height:110px;background:var(--card);border-radius:18px;padding:10px;position:relative}
+  .chart svg{width:100%;height:100%}
+  .chart path.line{stroke:var(--lima);stroke-width:2.5;fill:none;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.2s .4s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .metas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .meta{background:var(--card);border-radius:16px;padding:12px;font-size:.75rem}
+  .meta b{display:block;font-family:var(--head);font-size:1.05rem;margin:.2rem 0 .5rem}
+  .bar{height:6px;border-radius:9px;background:#26302b;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:9px}
+  .tx{display:flex;align-items:center;gap:10px;font-size:.8rem}
+  .tx .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:1rem}
+  .tx div{flex:1}
+  .tx small{display:block;color:var(--mute);font-size:.7rem}
+  .float-card{position:absolute;z-index:3;background:rgba(23,28,25,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:.82rem;box-shadow:0 20px 40px -15px rgba(0,0,0,.6)}
+  .fc-1{top:70px;left:-10px;animation:float 7s 1s ease-in-out infinite}
+  .fc-2{bottom:90px;right:-20px;animation:float 8s .5s ease-in-out infinite}
+  .float-card b{font-family:var(--head);font-size:1.2rem;display:block}
+
+  /* LOGOS */
+  .logos{border-block:1px solid var(--line);padding:2rem 0}
+  .logos .wrap{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;color:#5d6862;font-family:var(--head);font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+  .logos small{font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--mute);letter-spacing:0}
+
+  section{padding:120px 0;position:relative}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lima)}
+  h2{font-size:clamp(2.2rem,4.6vw,3.8rem);margin:1rem 0 1.2rem;max-width:16ch}
+  .sub{color:var(--mute);max-width:34rem;font-size:1.05rem}
+
+  /* BENTO */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(220px,auto);gap:16px;margin-top:4rem}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+  .tile:hover{border-color:rgba(200,244,74,.4);transform:translateY(-4px)}
+  .tile h3{font-size:1.5rem;margin-bottom:.5rem}
+  .tile p{color:var(--mute);font-size:.95rem;max-width:30ch}
+  .t1{grid-column:span 4;grid-row:span 2}
+  .t2{grid-column:span 2}
+  .t3{grid-column:span 2}
+  .t4{grid-column:span 3}
+  .t5{grid-column:span 3}
+  .donut{position:absolute;right:30px;bottom:30px;width:240px;height:240px}
+  .legend{position:absolute;left:28px;bottom:28px;display:grid;gap:.5rem;font-size:.85rem}
+  .legend span{display:flex;align-items:center;gap:.5rem}
+  .legend i{width:10px;height:10px;border-radius:3px}
+  .big-num{font-family:var(--head);font-size:3.6rem;color:var(--lima);line-height:1;margin-top:1.4rem;letter-spacing:-.04em}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+  .chips span{padding:.4rem .8rem;border-radius:999px;background:#202722;font-size:.8rem;border:1px solid var(--line)}
+  .card-visual{position:absolute;right:-30px;bottom:-30px;width:250px;height:156px;border-radius:18px;background:linear-gradient(135deg,var(--lima),#5fb31f);transform:rotate(-12deg);padding:18px;color:#0a0c0b;font-family:var(--head);font-weight:700;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+  .card-visual::after{content:"•••• 4821";position:absolute;bottom:18px;left:18px;font-size:1rem;letter-spacing:.1em}
+
+  /* SIMULADOR */
+  .sim{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .sim-box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
+  .field{margin-bottom:1.8rem}
+  .field label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-bottom:.8rem}
+  .field label output{color:var(--txt);font-family:var(--head);font-weight:500;font-size:1.1rem}
+  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:9px;background:#26302b;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--lima);cursor:pointer;border:3px solid #0a0c0b}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--lima);border:0;cursor:pointer}
+  .resultado{border-top:1px solid var(--line);padding-top:1.6rem;display:flex;justify-content:space-between;align-items:end}
+  .resultado .v{font-family:var(--head);font-size:2.8rem;color:var(--lima);letter-spacing:-.03em;line-height:1}
+  .resultado small{color:var(--mute);font-size:.85rem}
+
+  /* PRICING */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:3.4rem}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column}
+  .plan.pro{background:linear-gradient(180deg,#1c2a12,#171c19 60%);border-color:rgba(200,244,74,.45)}
+  .plan h3{font-size:1.3rem}
+  .plan .price{font-family:var(--head);font-size:3rem;margin:1rem 0 .3rem;letter-spacing:-.04em}
+  .plan .price small{font-size:1rem;color:var(--mute);letter-spacing:0}
+  .plan ul{list-style:none;margin:1.6rem 0 2rem;display:grid;gap:.75rem;font-size:.93rem;color:#cdd6d0;flex:1}
+  .plan li::before{content:"✓";color:var(--lima);margin-right:.6rem;font-weight:700}
+  .plan .btn{justify-content:center}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:3rem auto 0}
+  details{border-bottom:1px solid var(--line);padding:1.4rem 0}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:var(--head);font-size:1.2rem;font-weight:500}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.6rem;color:var(--lima);transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--mute);margin-top:.8rem;max-width:60ch}
+
+  /* CTA */
+  .cta{margin:0 auto 100px;border-radius:32px;background:var(--lima);color:#0a0c0b;padding:80px 60px;text-align:center;position:relative;overflow:hidden}
+  .cta h2{margin:0 auto 1rem;max-width:18ch}
+  .cta p{max-width:32rem;margin:0 auto 2rem;color:#2e3a10;font-weight:500}
+  .cta .btn{background:#0a0c0b;color:var(--txt)}
+  .cta-ring{position:absolute;border:2px solid rgba(10,12,11,.12);border-radius:50%}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .nav-links{display:none}
+    .hero-grid,.sim{grid-template-columns:1fr}
+    .phone-stage{min-height:auto;padding:30px 0}
+    .fc-1{left:0}.fc-2{right:0}
+    .bento{grid-template-columns:1fr}
+    .t1,.t2,.t3,.t4,.t5{grid-column:auto;grid-row:auto}
+    .t1{min-height:460px}
+    .donut{width:180px;height:180px}
+    .pricing{grid-template-columns:1fr}
+    .cta{padding:60px 24px}
+    section{padding:80px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.chart path.line{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo"><i></i>fluxo</a>
+    <div class="nav-links">
+      <a href="#recursos">Recursos</a><a href="#simulador">Simulador</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
+    </div>
+    <a href="#planos" class="btn btn-lima">Abrir conta</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="glow" style="width:520px;height:520px;background:var(--lima);top:-160px;right:-100px"></div>
+    <div class="glow" style="width:420px;height:420px;background:var(--azul);bottom:-200px;left:-120px;opacity:.18"></div>
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="pill"><b>Novo</b> Metas automáticas com IA →</span>
+        <h1>Seu dinheiro, <span class="hl">no fluxo</span> certo.</h1>
+        <p>Conta digital que categoriza seus gastos sozinha, separa dinheiro para seus sonhos e rende 104% do CDI desde o primeiro real.</p>
+        <div class="hero-cta">
+          <a href="#planos" class="btn btn-lima">Começar grátis →</a>
+          <a href="#simulador" class="btn btn-ghost">▶ Ver como funciona</a>
+        </div>
+        <div class="trust">
+          <div class="avatars">
+            <span style="background:#c8f44a">AR</span><span style="background:#7cc4ff">JM</span><span style="background:#ff7a59">LS</span><span style="background:#e9d8ff">+</span>
+          </div>
+          <span><strong style="color:var(--txt)">380 mil</strong> pessoas já organizaram a vida financeira</span>
+        </div>
+      </div>
+
+      <div class="phone-stage reveal">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="scr-top"><span>Olá, Ana 👋</span><span>🔔</span></div>
+            <div>
+              <div style="font-size:.75rem;color:var(--mute)">Saldo total</div>
+              <div class="saldo">R$ 12.480<small>,32</small></div>
+              <div class="delta">▲ R$ 412 rendidos este mês</div>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 260 90" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f44a" stop-opacity=".35"/><stop offset="1" stop-color="#c8f44a" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 70 L30 62 L60 66 L90 48 L120 52 L150 36 L180 40 L210 22 L260 12 V90 H0Z" fill="url(#g)"/>
+                <path class="line" d="M0 70 L30 62 L60 66 L90 48 L120 52 L150 36 L180 40 L210 22 L260 12"/>
+              </svg>
+            </div>
+            <div class="metas">
+              <div class="meta">✈️ Viagem<b>R$ 3.200</b><div class="bar"><i style="width:68%;background:var(--lima)"></i></div></div>
+              <div class="meta">🏠 Reserva<b>R$ 8.900</b><div class="bar"><i style="width:89%;background:var(--azul)"></i></div></div>
+            </div>
+            <div style="font-size:.75rem;color:var(--mute)">Hoje</div>
+            <div class="tx"><span class="ic" style="background:#2a1f1a">🍕</span><div>Pizzaria Bella<small>Alimentação</small></div><b>−R$ 62</b></div>
+            <div class="tx"><span class="ic" style="background:#1d2a14">💼</span><div>Salário<small>Entrada</small></div><b style="color:var(--lima)">+R$ 6.400</b></div>
+            <div class="tx"><span class="ic" style="background:#16222e">🎧</span><div>Streaming<small>Assinaturas</small></div><b>−R$ 21</b></div>
+          </div>
+        </div>
+        <div class="float-card fc-1"><span style="color:var(--mute)">Rendimento</span><b style="color:var(--lima)">104% CDI</b></div>
+        <div class="float-card fc-2"><span style="color:var(--mute)">Meta “Viagem”</span><b>68% concluída 🎯</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="logos">
+    <div class="wrap"><small>Destaque em</small><span>Valorize</span><span>techBR</span><span>Exame Digital</span><span>StartSe</span><span>Forbes 30</span></div>
+  </div>
+
+  <section id="recursos">
+    <div class="wrap">
+      
+      <h2 class="reveal">Tudo que você precisa. Nada que te atrapalha.</h2>
+      <p class="sub reveal">Pensado para quem quer controle sem planilha: o Fluxo organiza, avisa e investe por você.</p>
+
+      <div class="bento">
+        <div class="tile t1 reveal">
+          <h3>Categorização automática</h3>
+          <p>Cada compra é classificada em tempo real. Veja para onde seu dinheiro vai num piscar de olhos.</p>
+          <svg class="donut" viewBox="0 0 42 42" aria-hidden="true">
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#26302b" stroke-width="6"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#c8f44a" stroke-width="6" stroke-dasharray="38 62" stroke-dashoffset="25"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#7cc4ff" stroke-width="6" stroke-dasharray="24 76" stroke-dashoffset="87"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#ff7a59" stroke-width="6" stroke-dasharray="18 82" stroke-dashoffset="63"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#e9d8ff" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="45"/>
+            <text x="21" y="22" text-anchor="middle" font-size="5" fill="#eef3ef" font-family="Space Grotesk">R$ 4,2k</text>
+            <text x="21" y="27" text-anchor="middle" font-size="2.6" fill="#9ba8a0" font-family="Manrope">em dezembro</text>
+          </svg>
+          <div class="legend">
+            <span><i style="background:#c8f44a"></i>Moradia · 38%</span>
+            <span><i style="background:#7cc4ff"></i>Mercado · 24%</span>
+            <span><i style="background:#e9d8ff"></i>Lazer · 20%</span>
+            <span><i style="background:#ff7a59"></i>Transporte · 18%</span>
+          </div>
+        </div>
+        <div class="tile t2 reveal"><h3>Rende sozinho</h3><p>Seu saldo rende todo dia útil, sem aplicar nada.</p><div class="big-num">104%</div><small style="color:var(--mute)">do CDI, liquidez diária</small></div>
+        <div class="tile t3 reveal"><h3>Pix sem limites</h3><p>Transferências instantâneas, agendadas e por aproximação.</p><div class="chips"><span>Pix agendado</span><span>Pix por QR</span><span>Cobrança</span></div></div>
+        <div class="tile t4 reveal"><h3>Cartão sem anuidade</h3><p>Cashback de 1% em tudo, direto na sua conta.</p><div class="card-visual">fluxo</div></div>
+        <div class="tile t5 reveal"><h3>Alertas inteligentes</h3><p>Avisamos antes de você estourar o orçamento — não depois.</p><div class="chips"><span>⚠️ Lazer em 85%</span><span>📅 Conta de luz amanhã</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulador">
+    <div class="wrap sim">
+      <div class="reveal">
+        
+        <h2>Quanto seu dinheiro pode crescer?</h2>
+        <p class="sub">Arraste os controles e veja a projeção com rendimento de 104% do CDI (estimativa de 10,5% a.a.).</p>
+      </div>
+      <div class="sim-box reveal">
+        <div class="field"><label for="ini">Valor inicial <output id="oIni">R$ 1.000</output></label><input type="range" id="ini" min="0" max="50000" step="500" value="1000"></div>
+        <div class="field"><label for="mes">Depósito mensal <output id="oMes">R$ 500</output></label><input type="range" id="mes" min="0" max="5000" step="50" value="500"></div>
+        <div class="field"><label for="ano">Prazo <output id="oAno">5 anos</output></label><input type="range" id="ano" min="1" max="30" step="1" value="5"></div>
+        <div class="resultado"><div><small>Você teria</small><div class="v" id="res">R$ 0</div></div><small id="rend">+ R$ 0 em rendimentos</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="planos">
+    <div class="wrap" style="text-align:center">
+      
+      <h2 class="reveal" style="margin-inline:auto">Comece grátis. Evolua quando quiser.</h2>
+      <div class="pricing" style="text-align:left">
+        <div class="plan reveal"><h3>Essencial</h3><div class="price">R$ 0<small> /mês</small></div><p style="color:var(--mute)">Para organizar o básico.</p><ul><li>Conta digital e Pix</li><li>Cartão sem anuidade</li><li>Categorização automática</li></ul><a href="#" class="btn btn-ghost">Abrir conta</a></div>
+        <div class="plan pro reveal"><h3>Plus <span class="pill" style="padding:.2rem .6rem;margin-left:.4rem"><b style="padding:0">Popular</b></span></h3><div class="price">R$ 14<small> /mês</small></div><p style="color:var(--mute)">Para quem tem metas.</p><ul><li>Tudo do Essencial</li><li>Metas ilimitadas com IA</li><li>Cashback de 1%</li><li>Relatórios mensais</li></ul><a href="#" class="btn btn-lima">Assinar Plus</a></div>
+        <div class="plan reveal"><h3>Família</h3><div class="price">R$ 29<small> /mês</small></div><p style="color:var(--mute)">Até 5 pessoas.</p><ul><li>Tudo do Plus</li><li>Contas compartilhadas</li><li>Mesada para filhos</li><li>Suporte prioritário</li></ul><a href="#" class="btn btn-ghost">Assinar Família</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:40px">
+    <div class="wrap">
+      <div style="text-align:center"><h2 class="reveal" style="margin-inline:auto">Perguntas frequentes</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary>O Fluxo é seguro?</summary><p>Sim. Usamos criptografia de ponta a ponta, autenticação biométrica e seu dinheiro é protegido pelo FGC até R$ 250 mil.</p></details>
+        <details class="reveal"><summary>Quanto tempo leva para abrir a conta?</summary><p>Cerca de 4 minutos. Você só precisa de um documento com foto e uma selfie.</p></details>
+        <details class="reveal"><summary>Posso cancelar o plano a qualquer momento?</summary><p>Pode. Sem multa e sem burocracia: é só um toque nas configurações do app.</p></details>
+        <details class="reveal"><summary>Como funcionam as metas com IA?</summary><p>Você define o objetivo e o prazo. O Fluxo analisa seus gastos e sugere quanto separar a cada semana, movendo o valor automaticamente.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta reveal">
+      <div class="cta-ring" style="width:500px;height:500px;top:-250px;left:-150px"></div>
+      <div class="cta-ring" style="width:400px;height:400px;bottom:-220px;right:-100px"></div>
+      <h2>Pronto para entrar no fluxo?</h2>
+      <p>Abra sua conta grátis em minutos e ganhe R$ 20 de boas-vindas na primeira meta.</p>
+      <a href="#" class="btn">Baixar o app →</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Fluxo · Projeto conceitual de portfólio</span><span>Termos · Privacidade · Ouvidoria</span></div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+
+  const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+  const ini=document.getElementById('ini'),mes=document.getElementById('mes'),ano=document.getElementById('ano');
+  function calc(){
+    const P=+ini.value,M=+mes.value,n=+ano.value*12,r=Math.pow(1.105,1/12)-1;
+    const total=P*Math.pow(1+r,n)+M*((Math.pow(1+r,n)-1)/r);
+    const investido=P+M*n;
+    oIni.textContent=brl(P);oMes.textContent=brl(M);oAno.textContent=ano.value+(ano.value==1?' ano':' anos');
+    res.textContent=brl(total);rend.textContent='+ '+brl(total-investido)+' em rendimentos';
+    [ini,mes,ano].forEach(el=>{const p=(el.value-el.min)/(el.max-el.min)*100;el.style.background=`linear-gradient(90deg,#c8f44a ${p}%,#26302b ${p}%)`});
+  }
+  [ini,mes,ano].forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+<!-- volta ao portfólio + chegada vinda do jornal -->
+<a href="../index.html" class="volta-portfolio" style="position:fixed;left:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;background:#1d1b18;color:#e3dccd;font:500 .85rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transition:transform .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">← Voltar ao portfólio</a>
+<script>
+(() => {
+  let vindo = null;
+  try { vindo = sessionStorage.getItem('vindo-do-jornal'); sessionStorage.removeItem('vindo-do-jornal'); } catch {}
+  if (!vindo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('div');
+  c.setAttribute('aria-hidden', 'true');
+  c.style.cssText = 'position:fixed;inset:0;z-index:200;background:#1d1b18;clip-path:inset(0);transition:clip-path .8s cubic-bezier(.7,0,.2,1) .15s;pointer-events:none';
+  document.body.appendChild(c);
+  requestAnimationFrame(() => requestAnimationFrame(() => { c.style.clipPath = 'inset(0 0 100% 0)'; }));
+  setTimeout(() => c.remove(), 1400);
+})();
+</script>
+</body>
+</html>
