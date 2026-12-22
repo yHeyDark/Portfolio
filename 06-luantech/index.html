@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuanTech, site institucional · Derik</title>
+<meta name="description" content="Site da LuanTech: cursos de programação e automação e catálogo de hardware, com um painel de acessibilidade próprio.">
+<meta name="theme-color" content="#09281f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309281f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#09281f;--tinta:#f2f4ed;--apoio:#b5c9c0;--linha:#2a5546;--forte:#eab943;--sobre:#142017;--raio:14px;--tit:"Hanken Grotesk",system-ui,sans-serif;--txt:"Hanken Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1.0625rem/1.6 var(--txt)}
+::selection{background:var(--forte);color:var(--sobre)}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--forte);outline-offset:3px;border-radius:4px}
+.miolo{width:min(1160px,100% - 2.5rem);margin-inline:auto}h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1{font:700 clamp(3.4rem,10vw,6rem)/.95 var(--tit);letter-spacing:-.04em;text-wrap:balance}
+h2{font:700 clamp(1.9rem,4vw,3rem)/1.1 var(--tit);letter-spacing:-.03em;text-wrap:balance;max-width:22ch}h3{font:700 1.3rem/1.25 var(--tit);letter-spacing:-.015em}
+p{max-width:65ch;text-wrap:pretty}p+p{margin-top:1rem}.apoio{color:var(--apoio)}
+.barra{padding:1.1rem 0}.barra a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;text-decoration:none}.barra a:hover{text-decoration:underline}.barra svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tese{font:600 clamp(1.3rem,2.4vw,1.8rem)/1.3 var(--tit);margin-top:1.4rem;max-width:34ch}
+.acoes{display:flex;flex-wrap:wrap;gap:.9rem 1.5rem;align-items:center;margin-top:2rem}.acoes>a:not(.btn){min-height:44px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 1.6rem;border-radius:var(--raio);background:var(--forte);color:var(--sobre);font-weight:700;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.btn:hover{transform:translateY(-2px)}
+img{display:block;width:100%;height:auto;border-radius:var(--raio);border:1px solid var(--linha)}figcaption{margin-top:.8rem;color:var(--apoio);font-size:1rem}
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem clamp(2rem,6vw,5rem);align-items:start}
+.lista li{border-top:1px solid var(--linha);padding:1.1rem 0}.lista h3{margin-bottom:.25rem}.lista p{color:var(--apoio)}
+footer{padding:2rem 0;font-size:.97rem;border-top:1px solid var(--linha)}footer .miolo{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
+@media (max-width:760px){.dois{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.capa{padding:clamp(1.5rem,5vw,4rem) 0 0}.vitrine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:1.4rem;align-items:end;margin-top:3.5rem}
+.painel{background:#0d3a2e}.prova{background:var(--pf,#09281f);color:var(--pt,#f2f4ed);border:1px solid var(--pl,#2a5546);border-radius:14px;padding:clamp(1.3rem,3vw,2.2rem);font-size:calc(1rem * var(--z,1));min-height:19rem;transition:background .25s,color .25s}.prova h3{font-size:1.5em}.prova p{margin-top:.6em}.prova b{display:inline-block;margin-top:1.2em;background:var(--pb,#eab943);color:var(--pbt,#142017);padding:.7em 1.2em;border-radius:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}.ctl button{min-height:48px;padding:0 1.2rem;border-radius:12px;border:1px solid #7fa495;background:none;color:inherit;font:600 1rem var(--txt);cursor:pointer}.ctl button:hover{border-color:var(--forte)}.ctl button[aria-pressed=true]{background:var(--forte);color:var(--sobre);border-color:var(--forte)}
+@media (max-width:760px){.vitrine{grid-template-columns:1fr}.vitrine figure+figure{max-width:260px}}
+</style>
+</head>
+<body>
+<header><div class="miolo"><div class="barra"><a href="../index.html#trabalhos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Portfólio</a></div>
+<div class="capa"><h1>LuanTech</h1><p class="tese">Um site para quem quer aprender tecnologia e para quem só precisa de uma peça.</p>
+<div class="acoes"><a class="btn" href="https://luantech.vercel.app">Visitar o site</a><a href="https://github.com/yHeyDark/LuanTech">Código no GitHub</a></div>
+<div class="vitrine"><figure><img src="telas/lt-inicio.png" width="1440" height="900" alt="Página inicial da LuanTech no computador, em verde escuro com botões dourados e o desenho de um chip"></figure><figure><img src="telas/lt-celular.png" width="780" height="1688" alt="Página inicial da LuanTech no celular"></figure></div></div></div></header>
+<main>
+<section><div class="miolo dois"><h2>Duas visitas diferentes na mesma página</h2><div><p>A LuanTech, de Maringá, ensina programação e automação e também vende hardware. Quem chega pelo curso quer entender se dá conta. Quem chega pela peça quer resolver logo.</p><p>Os dois caminhos aparecem já no topo. A conversa termina no WhatsApp, então o site não pede cadastro nem guarda dados de quem visita.</p></div></div></section>
+<section style="padding-top:0"><div class="miolo"><figure><img src="telas/lt-cursos.png" width="1440" height="900" loading="lazy" alt="Seção de cursos com Lógica de Programação para Iniciantes e Automação Residencial com Arduino"><figcaption>Os dois cursos lado a lado, com o que a pessoa vai aprender em cada um.</figcaption></figure></div></section>
+<section class="painel"><div class="miolo dois"><div><h2>Leitura do jeito de cada um</h2><p class="apoio" style="margin-top:1.2rem">O site tem um painel de acessibilidade com modo escuro, alto contraste e letra até 50% maior. A escolha fica salva só no navegador da pessoa.</p><p class="apoio">Esta é uma pequena recriação da ideia. Mexa nos botões.</p><div class="ctl"><button id="claro" aria-pressed="false">Tema claro</button><button id="cont" aria-pressed="false">Alto contraste</button><button id="menos">Diminuir letra</button><button id="mais">Aumentar letra</button></div><p id="z" role="status" style="margin-top:1rem">Letra em 100%</p></div>
+<div class="prova" id="prova"><h3>Automação residencial com Arduino</h3><p>Aprenda a usar placas, sensores e programação para criar projetos de automação.</p><b>Conhecer curso</b></div></div></section>
+<section><div class="miolo dois"><h2>O que eu faria a seguir</h2><ul class="lista"><li><h3>Menu inteiro no celular</h3><p>Hoje o último item fica cortado e é preciso arrastar para o lado para achar.</p></li><li><h3>Menos botões iguais</h3><p>“Conhecer hardware” aparece no topo e na barra de baixo. Um deles pode levar aos cursos.</p></li><li><h3>Teste com quem nunca programou</h3><p>Quero ver se a pessoa entende o que vai aprender antes de chamar no WhatsApp.</p></li></ul></div></section>
+</main>
+<footer><div class="miolo"><span>Derik, UX/UI e web designer</span><a href="../index.html#trabalhos">Ver os outros trabalhos</a></div></footer>
+<script>
+const p = document.getElementById('prova'), $ = i => document.getElementById(i); let z = 100;
+function pinta() { const c = $('claro').getAttribute('aria-pressed') === 'true', a = $('cont').getAttribute('aria-pressed') === 'true';
+  const v = a ? (c ? ['#fff', '#000', '#000', '#000', '#fff'] : ['#000', '#fff', '#fff', '#ffe600', '#000']) : c ? ['#f2f4ed', '#142017', '#b5c9c0', '#14513e', '#fff'] : ['#09281f', '#f2f4ed', '#2a5546', '#eab943', '#142017'];
+  ['--pf', '--pt', '--pl', '--pb', '--pbt'].forEach((k, i) => p.style.setProperty(k, v[i])); p.style.setProperty('--z', z / 100); $('z').textContent = 'Letra em ' + z + '%' + (z === 150 ? ', o máximo' : ''); }
+['claro', 'cont'].forEach(i => $(i).onclick = e => { e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'); pinta(); });
+$('mais').onclick = () => { z = Math.min(150, z + 10); pinta(); }; $('menos').onclick = () => { z = Math.max(100, z - 10); pinta(); };
+</script>
+</body>
+</html>

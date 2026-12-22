@@ -7,155 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --creme:#f4ecdf; --creme-2:#ebdfcc; --cafe:#2a1a12; --cafe-2:#4a2f22;
-    --brasa:#a8401c; --musgo:#5b6b3a; --tinta:#1b120d;
-    --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);background:var(--creme);color:var(--tinta);line-height:1.6;-webkit-font-smoothing:antialiased}
-  img,svg{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-  .wrap{width:min(1180px,92vw);margin-inline:auto}
-
-  /* NAV */
-  header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
-  header.solid{background:rgba(244,236,223,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(42,26,18,.1)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .logo{font-family:var(--serif);font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
-  .logo span{color:var(--brasa);font-style:italic}
-  .links{display:flex;gap:2.2rem;font-size:.95rem;font-weight:500}
-  .links a{position:relative}
-  .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--brasa);transition:width .3s}
-  .links a:hover::after{width:100%}
-  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .2s,background .2s,color .2s}
-  .btn-dark{background:var(--cafe);color:var(--creme)}
-  .btn-dark:hover{background:var(--brasa);transform:translateY(-2px)}
-  .btn-line{border:1.5px solid var(--cafe)}
-  .btn-line:hover{background:var(--cafe);color:var(--creme)}
-  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--cafe)}
-
-  /* HERO */
-  .hero{min-height:100vh;display:grid;align-items:center;padding:120px 0 60px;position:relative;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--brasa)}
-  .eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,7.4vw,6.6rem);line-height:.95;letter-spacing:-.035em;margin:1.4rem 0 1.6rem}
-  h1 em{font-style:italic;color:var(--brasa);font-weight:300}
-  .hero p.lead{font-size:1.15rem;max-width:30rem;color:var(--cafe-2)}
-  .hero-ctas{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap}
-  .hero-stats{display:flex;gap:2.6rem;margin-top:3.4rem;padding-top:2rem;border-top:1px solid rgba(42,26,18,.15)}
-  .hero-stats strong{font-family:var(--serif);font-size:2.2rem;font-weight:500;display:block;line-height:1}
-  .hero-stats small{font-size:.85rem;color:var(--cafe-2)}
-  .hero-art{position:relative;aspect-ratio:4/5}
-  .cup-card{position:absolute;inset:0;border-radius:220px 220px 24px 24px;background:radial-gradient(circle at 50% 38%,#6b3b25 0,#3a2016 45%,var(--cafe) 100%);overflow:hidden;box-shadow:0 40px 80px -30px rgba(42,26,18,.6)}
-  .cup-card svg{position:absolute;inset:0;width:100%;height:100%}
-  .steam path{stroke:rgba(244,236,223,.55);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:60 200;animation:steam 4s linear infinite}
-  .steam path:nth-child(2){animation-delay:1.2s}.steam path:nth-child(3){animation-delay:2.4s}
-  @keyframes steam{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
-  .badge{position:absolute;left:-40px;bottom:60px;width:132px;height:132px;border-radius:50%;background:var(--brasa);color:var(--creme);display:grid;place-items:center;animation:spin 18s linear infinite}
-  .badge text{font-family:var(--sans);font-size:11.5px;letter-spacing:3px;font-weight:700;fill:var(--creme)}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .badge-core{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:2rem;font-style:italic;animation:spin 18s linear infinite reverse}
-
-  /* MARQUEE */
-  .marquee{background:var(--cafe);color:var(--creme);padding:1.3rem 0;overflow:hidden;white-space:nowrap}
-  .marquee-track{display:inline-flex;gap:3rem;animation:scroll 30s linear infinite;font-family:var(--serif);font-size:1.6rem;font-style:italic}
-  .marquee-track span::after{content:"✦";margin-left:3rem;color:var(--brasa);font-style:normal}
-  @keyframes scroll{to{transform:translateX(-50%)}}
-
-  section{padding:120px 0}
-  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:4rem;flex-wrap:wrap}
-  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.02;letter-spacing:-.03em;max-width:18ch}
-  h2 em{font-style:italic;color:var(--brasa)}
-  .sec-head p{max-width:26rem;color:var(--cafe-2)}
-
-  /* ORIGENS */
-  .origens{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
-  .origem{background:var(--creme-2);border-radius:20px;padding:2rem;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s;cursor:pointer}
-  .origem:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(42,26,18,.45)}
-  .origem .swatch{height:210px;border-radius:14px;margin-bottom:1.6rem;position:relative;overflow:hidden}
-  .origem .swatch svg{position:absolute;inset:0;width:100%;height:100%}
-  .origem .tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--musgo)}
-  .origem h3{font-family:var(--serif);font-size:1.8rem;font-weight:500;margin:.3rem 0 .6rem;letter-spacing:-.02em}
-  .notas{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.4rem}
-  .notas span{font-size:.8rem;padding:.3rem .8rem;border-radius:999px;border:1px solid rgba(42,26,18,.25)}
-  .origem-foot{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-  .origem-foot .price{font-family:var(--serif);font-size:1.5rem;font-weight:500}
-  .add{width:44px;height:44px;border-radius:50%;background:var(--cafe);color:var(--creme);border:0;font-size:1.3rem;cursor:pointer;transition:background .2s,transform .2s}
-  .add:hover{background:var(--brasa);transform:rotate(90deg)}
-
-  /* PROCESSO */
-  .processo{background:var(--cafe);color:var(--creme)}
-  .processo h2 em{color:#e8875f}
-  .processo .sec-head p{color:rgba(244,236,223,.7)}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(244,236,223,.2)}
-  .step{padding:2.4rem 1.8rem 0 0}
-  .step + .step{padding-left:1.8rem;border-left:1px solid rgba(244,236,223,.2)}
-  .step .n{font-family:var(--serif);font-size:4rem;font-style:italic;color:#e8875f;line-height:1;font-weight:300}
-  .step h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:1rem 0 .6rem}
-  .step p{color:rgba(244,236,223,.72);font-size:.95rem}
-
-  /* ASSINATURA */
-  .plano-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-  .toggle{display:inline-flex;background:var(--creme-2);border-radius:999px;padding:5px;margin:2rem 0}
-  .toggle button{border:0;background:none;padding:.7rem 1.4rem;border-radius:999px;font:700 .9rem var(--sans);cursor:pointer;color:var(--cafe-2);transition:.25s}
-  .toggle button.on{background:var(--cafe);color:var(--creme)}
-  .plano{background:#fff8ee;border:1.5px solid var(--cafe);border-radius:28px;padding:2.6rem;position:relative}
-  .plano .ribbon{position:absolute;top:-14px;right:28px;background:var(--brasa);color:var(--creme);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .9rem;border-radius:999px}
-  .plano .valor{font-family:var(--serif);font-size:4.4rem;font-weight:400;letter-spacing:-.04em;line-height:1;margin:.6rem 0}
-  .plano .valor small{font-size:1rem;font-family:var(--sans);color:var(--cafe-2);letter-spacing:0}
-  .plano ul{list-style:none;margin:1.8rem 0 2rem;display:grid;gap:.8rem}
-  .plano li{display:flex;gap:.8rem;align-items:start}
-  .plano li::before{content:"✓";color:var(--musgo);font-weight:700}
-  .plano .btn{width:100%;justify-content:center}
-
-  /* DEPOIMENTO */
-  .quote{text-align:center;padding:100px 0;background:var(--creme-2)}
-  .quote blockquote{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1.2;letter-spacing:-.02em;max-width:22ch;margin:0 auto;font-weight:300}
-  .quote blockquote em{color:var(--brasa)}
-  .quote cite{display:block;margin-top:1.8rem;font-style:normal;font-weight:700;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cafe-2)}
-
-  /* FOOTER */
-  footer{background:var(--tinta);color:var(--creme);padding:90px 0 36px}
-  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem}
-  footer .logo{font-size:2.4rem}
-  footer h4{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1rem;color:#e8875f}
-  footer li{list-style:none;margin:.5rem 0;color:rgba(244,236,223,.72)}
-  footer li a:hover{color:var(--creme)}
-  .news{display:flex;margin-top:1.4rem;border-bottom:1px solid rgba(244,236,223,.3);max-width:340px}
-  .news input{flex:1;background:none;border:0;color:var(--creme);padding:.8rem 0;font:inherit;outline:none}
-  .news input::placeholder{color:rgba(244,236,223,.5)}
-  .news button{background:none;border:0;color:#e8875f;font-weight:700;cursor:pointer;font-size:1.2rem}
-  .copy{margin-top:4rem;padding-top:1.6rem;border-top:1px solid rgba(244,236,223,.12);display:flex;justify-content:space-between;font-size:.85rem;color:rgba(244,236,223,.5)}
-
-  /* CART TOAST */
-  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--cafe);color:var(--creme);padding:1rem 1.6rem;border-radius:999px;font-weight:500;transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:60}
-  .toast.show{transform:translate(-50%,0)}
-  .cart-count{background:var(--creme);color:var(--cafe);border-radius:999px;padding:0 .5rem;font-size:.8rem;margin-left:.3rem}
-
-  /* REVEAL */
-  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-
-  @media (max-width:900px){
-    .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--creme);padding:1.6rem 4vw;gap:1.2rem;box-shadow:0 20px 30px -20px rgba(0,0,0,.2)}
-    .links.open{display:flex}
-    .menu-btn{display:block}
-    nav .btn{display:none}
-    .hero-grid,.plano-wrap{grid-template-columns:1fr}
-    .hero-art{max-width:380px;margin:0 auto;width:100%}
-    .badge{left:-10px}
-    .origens{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr 1fr}
-    .step:nth-child(3){padding-left:0;border-left:0}
-    .foot-grid{grid-template-columns:1fr 1fr}
-    section{padding:80px 0}
-  }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
@@ -165,11 +17,12 @@
     <div class="links" id="links">
       <a href="#origens">Origens</a>
       <a href="#processo">Processo</a>
+      <a href="preparo.html">Preparo</a>
       <a href="#assinatura">Assinatura</a>
       <a href="#contato">Contato</a>
     </div>
-    <a href="#origens" class="btn btn-dark">Sacola <span class="cart-count" id="count">0</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    <div class="nav-fim"><a href="sacola.html" class="btn btn-dark" data-sacola>Sacola <span class="cart-count">0</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin:auto"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </nav>
 </header>
 
@@ -235,30 +88,30 @@
             <svg viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 Q75 90 150 130 T300 110 V210 H0Z" fill="#b5713f"/><path d="M0 175 Q90 140 170 165 T300 150 V210 H0Z" fill="#5b6b3a"/><circle cx="230" cy="60" r="26" fill="#f4ecdf" opacity=".8"/></svg>
           </div>
           <span class="tag">Minas Gerais · 1.400m</span>
-          <h3>Mantiqueira</h3>
+          <h3><a href="cafe.html?c=mantiqueira">Mantiqueira</a></h3>
           <p>Natural, doce e redondo. O café do dia a dia que nunca cansa.</p>
           <div class="notas"><span>Caramelo</span><span>Avelã</span><span>Laranja</span></div>
-          <div class="origem-foot"><span class="price">R$ 54</span><button class="add" data-name="Mantiqueira" aria-label="Adicionar Mantiqueira">+</button></div>
+          <div class="origem-foot"><span class="price">R$ 54</span><button class="add" data-id="mantiqueira" data-name="Mantiqueira" aria-label="Adicionar Mantiqueira">+</button></div>
         </article>
         <article class="origem reveal">
           <div class="swatch" style="background:#8a4a3a">
             <svg viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L60 70 L110 110 L170 50 L240 105 L300 80 V210 H0Z" fill="#5e2e25"/><path d="M0 170 Q100 130 200 160 T300 150 V210 H0Z" fill="#2a1a12"/><circle cx="70" cy="45" r="18" fill="#e8875f"/></svg>
           </div>
           <span class="tag">Bahia · 1.200m</span>
-          <h3>Chapada</h3>
+          <h3><a href="cafe.html?c=chapada">Chapada</a></h3>
           <p>Fermentação anaeróbica com acidez vibrante e final longo.</p>
           <div class="notas"><span>Frutas vermelhas</span><span>Vinho</span><span>Cacau</span></div>
-          <div class="origem-foot"><span class="price">R$ 68</span><button class="add" data-name="Chapada" aria-label="Adicionar Chapada">+</button></div>
+          <div class="origem-foot"><span class="price">R$ 68</span><button class="add" data-id="chapada" data-name="Chapada" aria-label="Adicionar Chapada">+</button></div>
         </article>
         <article class="origem reveal">
           <div class="swatch" style="background:#a9b58a">
             <svg viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140 Q150 60 300 140 V210 H0Z" fill="#5b6b3a"/><path d="M0 180 Q150 130 300 180 V210 H0Z" fill="#3c4826"/><g fill="#f4ecdf" opacity=".85"><circle cx="150" cy="70" r="5"/><circle cx="120" cy="85" r="4"/><circle cx="180" cy="88" r="4"/></g></svg>
           </div>
           <span class="tag">Espírito Santo · 1.100m</span>
-          <h3>Caparaó</h3>
+          <h3><a href="cafe.html?c=caparao">Caparaó</a></h3>
           <p>Lavado, floral e delicado. Brilha no coado e na prensa.</p>
           <div class="notas"><span>Jasmim</span><span>Mel</span><span>Pêssego</span></div>
-          <div class="origem-foot"><span class="price">R$ 62</span><button class="add" data-name="Caparaó" aria-label="Adicionar Caparaó">+</button></div>
+          <div class="origem-foot"><span class="price">R$ 62</span><button class="add" data-id="caparao" data-name="Caparaó" aria-label="Adicionar Caparaó">+</button></div>
         </article>
       </div>
     </div>
@@ -320,32 +173,30 @@
       <div>
         <a href="#" class="logo">Grão <span>&amp;</span> Brasa</a>
         <p style="color:rgba(244,236,223,.7);margin-top:1rem;max-width:22rem">Receba novidades de safra e convites para cuppings abertos.</p>
-        <form class="news" onsubmit="event.preventDefault();toast('Inscrição confirmada ☕');this.reset()">
+        <form class="news" onsubmit="event.preventDefault();toast('Inscrição confirmada');this.reset()">
           <input type="email" placeholder="seu@email.com" required aria-label="E-mail">
           <button aria-label="Inscrever">→</button>
         </form>
       </div>
-      <div><h4>Loja</h4><ul><li><a href="#origens">Cafés</a></li><li><a href="#">Métodos</a></li><li><a href="#">Presentes</a></li></ul></div>
-      <div><h4>Casa</h4><ul><li><a href="#processo">Nossa história</a></li><li><a href="#">Produtores</a></li><li><a href="#">Cafeteria</a></li></ul></div>
+      <div><h4>Loja</h4><ul><li><a href="#origens">Cafés</a></li><li><a href="preparo.html">Métodos de preparo</a></li><li><a href="sacola.html">Sacola</a></li></ul></div>
+      <div><h4>Casa</h4><ul><li><a href="#processo">Nossa história</a></li><li><a href="#assinatura">Clube de assinatura</a></li></ul></div>
       <div><h4>Visite</h4><ul><li>R. das Acácias, 214</li><li>Belo Horizonte · MG</li><li>Ter–Dom · 8h às 19h</li></ul></div>
     </div>
     <div class="copy"><span>© 2026 Grão & Brasa</span><span>Projeto conceitual de portfólio</span></div>
   </div>
 </footer>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="loja.js"></script>
 
 <script>
   const header=document.getElementById('top');
   addEventListener('scroll',()=>header.classList.toggle('solid',scrollY>40));
-  document.getElementById('menuBtn').onclick=()=>document.getElementById('links').classList.toggle('open');
-  document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
 
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
 
-  let t;function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),2200)}
-  let n=0;document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{n++;document.getElementById('count').textContent=n;toast(b.dataset.name+' foi para a sacola')});
+  document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{Sacola.somar(b.dataset.id);toast(b.dataset.name+' foi para a sacola')});
 
   document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.toggle button').forEach(x=>x.classList.remove('on'));b.classList.add('on');

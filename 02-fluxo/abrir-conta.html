@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abrir conta · Fluxo</title>
+<meta name="description" content="Abertura de conta em quatro passos curtos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Principal"><a href="index.html" class="logo logo-app" aria-label="Fluxo, página inicial"><i></i>fluxo</a><a href="index.html" class="btn btn-ghost">Sair</a></nav></header>
+<main class="pg"><div class="wrap">
+
+<div class="abrir">
+  <div><h1>Quatro passos e a conta é sua</h1><p class="apoio">Este é um protótipo: nada é enviado. Pode inventar os dados.</p><ol class="etapas" id="etapas"><li><i>1</i><span>Plano</span></li><li><i>2</i><span>Você</span></li><li><i>3</i><span>Objetivo</span></li><li><i>4</i><span>Revisão</span></li></ol></div>
+  <form class="quadro" id="f" novalidate>
+    <fieldset data-e="0"><legend tabindex="-1">Qual plano combina com você?</legend><div class="esc">
+      <label><input type="radio" name="plano" value="Essencial" checked><span><b>Essencial<small>Conta, Pix e cartão</small></b><b class="num">R$ 0</b></span></label>
+      <label><input type="radio" name="plano" value="Plus"><span><b>Plus<small>Metas ilimitadas e cashback</small></b><b class="num">R$ 14/mês</b></span></label>
+      <label><input type="radio" name="plano" value="Família"><span><b>Família<small>Até 5 pessoas juntas</small></b><b class="num">R$ 29/mês</b></span></label></div></fieldset>
+    <fieldset data-e="1" hidden><legend tabindex="-1">Como podemos chamar você?</legend>
+      <div class="campo"><label for="nome">Nome</label><input type="text" id="nome" autocomplete="off" maxlength="60" aria-describedby="eNome"><p class="erro" id="eNome"></p></div>
+      <div class="campo"><label for="email">E-mail</label><input type="email" id="email" autocomplete="off" placeholder="nome@exemplo.com" aria-describedby="eEmail"><p class="erro" id="eEmail"></p></div></fieldset>
+    <fieldset data-e="2" hidden><legend tabindex="-1">O que você quer resolver primeiro?</legend><div class="esc">
+      <label><input type="radio" name="obj" value="Entender meus gastos" checked><span><b>Entender meus gastos</b></span></label>
+      <label><input type="radio" name="obj" value="Guardar para um plano"><span><b>Guardar para um plano</b></span></label>
+      <label><input type="radio" name="obj" value="Sair do aperto"><span><b>Sair do aperto</b></span></label></div></fieldset>
+    <fieldset data-e="3" hidden><legend tabindex="-1">Tudo certo?</legend><dl class="rev" id="rev"></dl></fieldset>
+    <div id="feito" hidden><h2 tabindex="-1" id="feitoT" style="font-size:2.2rem;margin-bottom:1rem"></h2><p class="apoio">Se fosse de verdade, você receberia um e-mail para confirmar. Como é um protótipo, seus dados somem quando você sair desta página.</p><p style="margin-top:2rem"><a class="btn btn-lima" id="seguir" href="painel.html">Conhecer o painel</a></p></div>
+    <div class="rod" id="rod"><button type="button" class="btn btn-ghost" id="voltar">Voltar</button><button class="btn btn-lima" id="ir">Continuar</button></div>
+  </form>
+</div>
+</div></main>
+<footer><div class="wrap"><span>© 2026 Fluxo · Projeto conceitual de portfólio</span><span>Dados fictícios, salvos só neste navegador</span></div></footer>
+<div class="aviso" id="aviso" role="status"></div>
+<script>
+const $ = i => document.getElementById(i);
+const brl = (v, c = 2) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let avisoT; const avisar = m => { $('aviso').textContent = m; $('aviso').classList.add('on'); clearTimeout(avisoT); avisoT = setTimeout(() => $('aviso').classList.remove('on'), 3000); };
+const f = $('f'), telas = [...document.querySelectorAll('[data-e]')], itens = [...$('etapas').children];
+const plano = { plus: 'Plus', familia: 'Família' }[new URLSearchParams(location.search).get('plano')]; if (plano) f.plano.value = plano;
+let e = 0;
+function ir(n, foco = true) {
+  e = n; telas.forEach((t, i) => t.hidden = i !== e);
+  itens.forEach((li, i) => { li.className = i < e ? 'ok' : i === e ? 'on' : ''; i === e ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+  $('voltar').style.visibility = e ? 'visible' : 'hidden'; $('ir').textContent = e === 3 ? 'Abrir conta' : 'Continuar';
+  if (e === 3) $('rev').innerHTML = [['Plano', f.plano.value, 0], ['Nome', $('nome').value.trim(), 1], ['E-mail', $('email').value.trim(), 1], ['Objetivo', f.obj.value, 2]].map(([t, d, p]) => '<div><dt>' + t + '</dt><dd>' + esc(d) + ' <button type="button" class="txt" data-p="' + p + '" aria-label="Mudar ' + t.toLowerCase() + '">Mudar</button></dd></div>').join('');
+  if (foco) telas[e].querySelector('legend').focus();
+}
+const erro = c => c === 'nome' ? ($('nome').value.trim().length > 1 ? '' : 'Digite seu nome.') : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()) ? '' : 'Digite um e-mail completo, como nome@exemplo.com.');
+const ver = c => { const t = erro(c); $('e' + c[0].toUpperCase() + c.slice(1)).textContent = t; $(c).setAttribute('aria-invalid', !!t); return t; };
+['nome', 'email'].forEach(c => { $(c).onblur = () => $(c).value && ver(c); $(c).oninput = () => $(c).getAttribute('aria-invalid') === 'true' && ver(c); });
+f.onsubmit = ev => { ev.preventDefault(); if (e === 1) { const r = ['nome', 'email'].filter(c => ver(c)); if (r.length) return $(r[0]).focus(); } if (e < 3) return ir(e + 1);
+  telas[3].hidden = true; $('rod').hidden = true; $('feito').hidden = false; itens.forEach(li => li.className = 'ok'); if (f.obj.value === 'Guardar para um plano') { $('seguir').href = 'metas.html'; $('seguir').textContent = 'Criar minha primeira meta'; } $('feitoT').textContent = 'Boas-vindas, ' + $('nome').value.trim().split(' ')[0] + '.'; $('feitoT').focus(); };
+$('voltar').onclick = () => ir(e - 1); $('rev').onclick = ev => ev.target.dataset.p && ir(+ev.target.dataset.p);
+ir(0, false);
+</script>
+<a href="../index.html" class="volta-portfolio" style="position:fixed;left:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;background:#1d1b18;color:#e3dccd;font:500 .85rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transition:transform .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">← Voltar ao portfólio</a>
+</body>
+</html>

@@ -7,169 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0c0b; --bg-2:#121614; --card:#171c19; --line:rgba(255,255,255,.09);
-    --txt:#eef3ef; --mute:#9ba8a0; --lima:#c8f44a; --lima-2:#9fd11f; --coral:#ff7a59; --azul:#7cc4ff;
-    --head:'Space Grotesk',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--body);background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  .wrap{width:min(1200px,92vw);margin-inline:auto}
-  h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.02;font-weight:500}
-
-  /* glow bg */
-  .glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none}
-
-  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,12,11,.7);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{display:flex;align-items:center;gap:.6rem;font-family:var(--head);font-weight:700;font-size:1.35rem}
-  .logo i{width:28px;height:28px;border-radius:9px;background:var(--lima);display:grid;place-items:center}
-  .logo i::after{content:"";width:12px;height:12px;border:3px solid var(--bg);border-radius:50%;border-right-color:transparent;transform:rotate(45deg)}
-  .nav-links{display:flex;gap:2rem;font-size:.93rem;color:var(--mute);font-weight:500}
-  .nav-links a:hover{color:var(--txt)}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:12px;font-weight:700;font-size:.93rem;border:0;cursor:pointer;font-family:var(--body);transition:transform .2s,box-shadow .2s,background .2s}
-  .btn-lima{background:var(--lima);color:#0a0c0b}
-  .btn-lima:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}
-  .btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
-  .btn-ghost:hover{background:#1f2622}
-
-  /* HERO */
-  .hero{position:relative;padding:90px 0 110px;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative}
-  .pill{display:inline-flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);padding:.4rem .9rem .4rem .45rem;border-radius:999px;font-size:.85rem;color:var(--mute)}
-  .pill b{background:var(--lima);color:#0a0c0b;padding:.15rem .55rem;border-radius:999px;font-size:.75rem}
-  .hero h1{font-size:clamp(2.8rem,6.6vw,5.6rem);margin:1.4rem 0}
-  .hero h1 .hl{color:var(--lima);position:relative;white-space:nowrap}
-  .hero p{font-size:1.15rem;color:var(--mute);max-width:32rem}
-  .hero-cta{display:flex;gap:.8rem;margin-top:2.2rem;flex-wrap:wrap}
-  .trust{display:flex;align-items:center;gap:1rem;margin-top:2.6rem;color:var(--mute);font-size:.9rem}
-  .avatars{display:flex}
-  .avatars span{width:36px;height:36px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#0a0c0b}
-  .avatars span:first-child{margin-left:0}
-
-  /* PHONE */
-  .phone-stage{position:relative;display:grid;place-items:center;min-height:600px}
-  .phone{width:300px;height:610px;border-radius:46px;background:#050605;border:1px solid #2a312d;padding:12px;box-shadow:0 50px 100px -30px rgba(0,0,0,.8),inset 0 0 0 2px #1a1f1c;position:relative;z-index:2;animation:float 6s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-14px)}}
-  .screen{height:100%;border-radius:36px;background:var(--bg-2);padding:22px 18px;overflow:hidden;display:flex;flex-direction:column;gap:14px}
-  .notch{width:96px;height:26px;background:#050605;border-radius:999px;margin:-10px auto 4px}
-  .scr-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--mute)}
-  .saldo{font-family:var(--head);font-size:2.3rem;font-weight:500;letter-spacing:-.03em}
-  .saldo small{font-size:1rem;color:var(--mute)}
-  .delta{font-size:.8rem;color:var(--lima)}
-  .chart{height:110px;background:var(--card);border-radius:18px;padding:10px;position:relative}
-  .chart svg{width:100%;height:100%}
-  .chart path.line{stroke:var(--lima);stroke-width:2.5;fill:none;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.2s .4s ease forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  .metas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .meta{background:var(--card);border-radius:16px;padding:12px;font-size:.75rem}
-  .meta b{display:block;font-family:var(--head);font-size:1.05rem;margin:.2rem 0 .5rem}
-  .bar{height:6px;border-radius:9px;background:#26302b;overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:9px}
-  .tx{display:flex;align-items:center;gap:10px;font-size:.8rem}
-  .tx .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:1rem}
-  .tx div{flex:1}
-  .tx small{display:block;color:var(--mute);font-size:.7rem}
-  .float-card{position:absolute;z-index:3;background:rgba(23,28,25,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:.82rem;box-shadow:0 20px 40px -15px rgba(0,0,0,.6)}
-  .fc-1{top:70px;left:-10px;animation:float 7s 1s ease-in-out infinite}
-  .fc-2{bottom:90px;right:-20px;animation:float 8s .5s ease-in-out infinite}
-  .float-card b{font-family:var(--head);font-size:1.2rem;display:block}
-
-  /* LOGOS */
-  .logos{border-block:1px solid var(--line);padding:2rem 0}
-  .logos .wrap{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;color:#5d6862;font-family:var(--head);font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
-  .logos small{font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--mute);letter-spacing:0}
-
-  section{padding:120px 0;position:relative}
-  .kicker{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lima)}
-  h2{font-size:clamp(2.2rem,4.6vw,3.8rem);margin:1rem 0 1.2rem;max-width:16ch}
-  .sub{color:var(--mute);max-width:34rem;font-size:1.05rem}
-
-  /* BENTO */
-  .bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(220px,auto);gap:16px;margin-top:4rem}
-  .tile{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
-  .tile:hover{border-color:rgba(200,244,74,.4);transform:translateY(-4px)}
-  .tile h3{font-size:1.5rem;margin-bottom:.5rem}
-  .tile p{color:var(--mute);font-size:.95rem;max-width:30ch}
-  .t1{grid-column:span 4;grid-row:span 2}
-  .t2{grid-column:span 2}
-  .t3{grid-column:span 2}
-  .t4{grid-column:span 3}
-  .t5{grid-column:span 3}
-  .donut{position:absolute;right:30px;bottom:30px;width:240px;height:240px}
-  .legend{position:absolute;left:28px;bottom:28px;display:grid;gap:.5rem;font-size:.85rem}
-  .legend span{display:flex;align-items:center;gap:.5rem}
-  .legend i{width:10px;height:10px;border-radius:3px}
-  .big-num{font-family:var(--head);font-size:3.6rem;color:var(--lima);line-height:1;margin-top:1.4rem;letter-spacing:-.04em}
-  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
-  .chips span{padding:.4rem .8rem;border-radius:999px;background:#202722;font-size:.8rem;border:1px solid var(--line)}
-  .card-visual{position:absolute;right:-30px;bottom:-30px;width:250px;height:156px;border-radius:18px;background:linear-gradient(135deg,var(--lima),#5fb31f);transform:rotate(-12deg);padding:18px;color:#0a0c0b;font-family:var(--head);font-weight:700;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
-  .card-visual::after{content:"•••• 4821";position:absolute;bottom:18px;left:18px;font-size:1rem;letter-spacing:.1em}
-
-  /* SIMULADOR */
-  .sim{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-  .sim-box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
-  .field{margin-bottom:1.8rem}
-  .field label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-bottom:.8rem}
-  .field label output{color:var(--txt);font-family:var(--head);font-weight:500;font-size:1.1rem}
-  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:9px;background:#26302b;outline:none}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--lima);cursor:pointer;border:3px solid #0a0c0b}
-  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--lima);border:0;cursor:pointer}
-  .resultado{border-top:1px solid var(--line);padding-top:1.6rem;display:flex;justify-content:space-between;align-items:end}
-  .resultado .v{font-family:var(--head);font-size:2.8rem;color:var(--lima);letter-spacing:-.03em;line-height:1}
-  .resultado small{color:var(--mute);font-size:.85rem}
-
-  /* PRICING */
-  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:3.4rem}
-  .plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column}
-  .plan.pro{background:linear-gradient(180deg,#1c2a12,#171c19 60%);border-color:rgba(200,244,74,.45)}
-  .plan h3{font-size:1.3rem}
-  .plan .price{font-family:var(--head);font-size:3rem;margin:1rem 0 .3rem;letter-spacing:-.04em}
-  .plan .price small{font-size:1rem;color:var(--mute);letter-spacing:0}
-  .plan ul{list-style:none;margin:1.6rem 0 2rem;display:grid;gap:.75rem;font-size:.93rem;color:#cdd6d0;flex:1}
-  .plan li::before{content:"✓";color:var(--lima);margin-right:.6rem;font-weight:700}
-  .plan .btn{justify-content:center}
-
-  /* FAQ */
-  .faq{max-width:780px;margin:3rem auto 0}
-  details{border-bottom:1px solid var(--line);padding:1.4rem 0}
-  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:var(--head);font-size:1.2rem;font-weight:500}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:1.6rem;color:var(--lima);transition:transform .3s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{color:var(--mute);margin-top:.8rem;max-width:60ch}
-
-  /* CTA */
-  .cta{margin:0 auto 100px;border-radius:32px;background:var(--lima);color:#0a0c0b;padding:80px 60px;text-align:center;position:relative;overflow:hidden}
-  .cta h2{margin:0 auto 1rem;max-width:18ch}
-  .cta p{max-width:32rem;margin:0 auto 2rem;color:#2e3a10;font-weight:500}
-  .cta .btn{background:#0a0c0b;color:var(--txt)}
-  .cta-ring{position:absolute;border:2px solid rgba(10,12,11,.12);border-radius:50%}
-
-  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:.88rem}
-  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-
-  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-
-  @media (max-width:960px){
-    .nav-links{display:none}
-    .hero-grid,.sim{grid-template-columns:1fr}
-    .phone-stage{min-height:auto;padding:30px 0}
-    .fc-1{left:0}.fc-2{right:0}
-    .bento{grid-template-columns:1fr}
-    .t1,.t2,.t3,.t4,.t5{grid-column:auto;grid-row:auto}
-    .t1{min-height:460px}
-    .donut{width:180px;height:180px}
-    .pricing{grid-template-columns:1fr}
-    .cta{padding:60px 24px}
-    section{padding:80px 0}
-  }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.chart path.line{stroke-dashoffset:0}}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
@@ -177,9 +15,9 @@
   <nav class="wrap">
     <a href="#" class="logo"><i></i>fluxo</a>
     <div class="nav-links">
-      <a href="#recursos">Recursos</a><a href="#simulador">Simulador</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
+      <a href="painel.html">Ver o app</a><a href="#recursos">Recursos</a><a href="#simulador">Simulador</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
     </div>
-    <a href="#planos" class="btn btn-lima">Abrir conta</a>
+    <a href="abrir-conta.html" class="btn btn-lima">Abrir conta</a>
   </nav>
 </header>
 
@@ -193,8 +31,8 @@
         <h1>Seu dinheiro, <span class="hl">no fluxo</span> certo.</h1>
         <p>Conta digital que categoriza seus gastos sozinha, separa dinheiro para seus sonhos e rende 104% do CDI desde o primeiro real.</p>
         <div class="hero-cta">
-          <a href="#planos" class="btn btn-lima">Começar grátis →</a>
-          <a href="#simulador" class="btn btn-ghost">▶ Ver como funciona</a>
+          <a href="abrir-conta.html" class="btn btn-lima">Começar grátis →</a>
+          <a href="painel.html" class="btn btn-ghost">Ver como funciona</a>
         </div>
         <div class="trust">
           <div class="avatars">
@@ -249,7 +87,7 @@
 
       <div class="bento">
         <div class="tile t1 reveal">
-          <h3>Categorização automática</h3>
+          <h3><a href="painel.html">Categorização automática</a></h3>
           <p>Cada compra é classificada em tempo real. Veja para onde seu dinheiro vai num piscar de olhos.</p>
           <svg class="donut" viewBox="0 0 42 42" aria-hidden="true">
             <circle cx="21" cy="21" r="15.9" fill="none" stroke="#26302b" stroke-width="6"/>
@@ -296,9 +134,9 @@
       
       <h2 class="reveal" style="margin-inline:auto">Comece grátis. Evolua quando quiser.</h2>
       <div class="pricing" style="text-align:left">
-        <div class="plan reveal"><h3>Essencial</h3><div class="price">R$ 0<small> /mês</small></div><p style="color:var(--mute)">Para organizar o básico.</p><ul><li>Conta digital e Pix</li><li>Cartão sem anuidade</li><li>Categorização automática</li></ul><a href="#" class="btn btn-ghost">Abrir conta</a></div>
-        <div class="plan pro reveal"><h3>Plus <span class="pill" style="padding:.2rem .6rem;margin-left:.4rem"><b style="padding:0">Popular</b></span></h3><div class="price">R$ 14<small> /mês</small></div><p style="color:var(--mute)">Para quem tem metas.</p><ul><li>Tudo do Essencial</li><li>Metas ilimitadas com IA</li><li>Cashback de 1%</li><li>Relatórios mensais</li></ul><a href="#" class="btn btn-lima">Assinar Plus</a></div>
-        <div class="plan reveal"><h3>Família</h3><div class="price">R$ 29<small> /mês</small></div><p style="color:var(--mute)">Até 5 pessoas.</p><ul><li>Tudo do Plus</li><li>Contas compartilhadas</li><li>Mesada para filhos</li><li>Suporte prioritário</li></ul><a href="#" class="btn btn-ghost">Assinar Família</a></div>
+        <div class="plan reveal"><h3>Essencial</h3><div class="price">R$ 0<small> /mês</small></div><p style="color:var(--mute)">Para organizar o básico.</p><ul><li>Conta digital e Pix</li><li>Cartão sem anuidade</li><li>Categorização automática</li></ul><a href="abrir-conta.html?plano=essencial" class="btn btn-ghost">Abrir conta</a></div>
+        <div class="plan pro reveal"><h3>Plus <span class="pill" style="padding:.2rem .6rem;margin-left:.4rem"><b style="padding:0">Popular</b></span></h3><div class="price">R$ 14<small> /mês</small></div><p style="color:var(--mute)">Para quem tem metas.</p><ul><li>Tudo do Essencial</li><li>Metas ilimitadas com IA</li><li>Cashback de 1%</li><li>Relatórios mensais</li></ul><a href="abrir-conta.html?plano=plus" class="btn btn-lima">Assinar Plus</a></div>
+        <div class="plan reveal"><h3>Família</h3><div class="price">R$ 29<small> /mês</small></div><p style="color:var(--mute)">Até 5 pessoas.</p><ul><li>Tudo do Plus</li><li>Contas compartilhadas</li><li>Mesada para filhos</li><li>Suporte prioritário</li></ul><a href="abrir-conta.html?plano=familia" class="btn btn-ghost">Assinar Família</a></div>
       </div>
     </div>
   </section>
@@ -321,7 +159,7 @@
       <div class="cta-ring" style="width:400px;height:400px;bottom:-220px;right:-100px"></div>
       <h2>Pronto para entrar no fluxo?</h2>
       <p>Abra sua conta grátis em minutos e ganhe R$ 20 de boas-vindas na primeira meta.</p>
-      <a href="#" class="btn">Baixar o app →</a>
+      <a href="abrir-conta.html" class="btn">Abrir minha conta →</a>
     </div>
   </div>
 </main>

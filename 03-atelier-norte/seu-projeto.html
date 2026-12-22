@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planeje seu projeto · Atelier Norte</title>
+<meta name="description" content="Uma estimativa de prazo para o seu projeto, etapa por etapa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo">Atelier Norte<sup>arq.</sup></a>
+    <div class="nav-links">
+      <a href="index.html#projetos"><span data-t="Projetos">Projetos</span></a>
+      <a href="estudio.html"><span data-t="Estúdio">Estúdio</span></a>
+      <a href="seu-projeto.html"><span data-t="Planejar">Planejar</span></a>
+      <a href="index.html#servicos" class="so-largo"><span data-t="Serviços">Serviços</span></a>
+      <a href="index.html#contato" class="so-largo"><span data-t="Contato">Contato</span></a>
+    </div>
+    <span class="clock" >Porto Alegre</span>
+  </nav>
+</header>
+<main class="pg">
+<div class="wrap">
+  <div class="abre"><h1>Quanto tempo leva <span class="serif">uma casa?</span></h1><p class="texto">Mais do que o reality show mostra, menos do que seu cunhado diz. Conte o básico e veja uma estimativa.</p></div>
+  <div class="plan"><form id="f">
+    <fieldset><legend>O que vamos fazer?</legend><div class="ops"><label><input type="radio" name="tipo" value="Residencial" checked><span class="pil">Residencial</span></label><label><input type="radio" name="tipo" value="Interiores"><span class="pil">Interiores</span></label><label><input type="radio" name="tipo" value="Comercial"><span class="pil">Comercial</span></label><label><input type="radio" name="tipo" value="Retrofit"><span class="pil">Retrofit</span></label></div></fieldset>
+    <fieldset><label class="lg" for="area">Tamanho <output id="aN"></output></label><input type="range" id="area" min="40" max="600" step="10" value="180"></fieldset>
+    <fieldset><legend>Até onde vamos juntos?</legend><div class="ops"><label><input type="radio" name="ate" value="projeto"><span class="pil">Só o projeto</span></label><label><input type="radio" name="ate" value="obra" checked><span class="pil">Projeto e obra</span></label></div></fieldset>
+    <fieldset style="margin:0"><label class="lg" for="ini">Começando em</label><select id="ini"></select></fieldset></form>
+  <div class="quadro"><h2 id="fim" aria-live="polite"></h2><p class="texto" id="total"></p><div class="crono" id="crono"></div><button class="send" id="levar">Levar para a conversa</button><p class="texto" style="font-size:.95rem">Estimativa fictícia, feita para este projeto conceitual. Prefeitura e chuva não assinam cronograma.</p></div></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Atelier Norte</span><span>Projeto conceitual de portfólio</span><span>Instagram · Behance · LinkedIn</span></div></footer>
+<script>
+const $ = i => document.getElementById(i);
+const f = $('f'), hoje = new Date(), mes = d => d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+for (let i = 1; i <= 12; i++) { const d = new Date(hoje.getFullYear(), hoje.getMonth() + i, 1); $('ini').add(new Option(mes(d), d.getTime())); }
+const NOMES = ['Conversa e estudo', 'Anteprojeto', 'Projeto executivo', 'Obra'], cor = ['#c98a68', '#d9b48f', '#e9d9bf', '#f1ede6'];
+$('crono').innerHTML = NOMES.map((n, i) => '<div class="f"><div>' + n + '<small></small></div><div class="t"><i style="background:' + cor[i] + '"></i></div></div>').join('') + '<div class="eixo"><span></span><span></span></div>';
+let resumo = '';
+function conta() {
+  const a = +$('area').value, t = f.tipo.value, k = t === 'Interiores' ? .6 : t === 'Retrofit' ? 1.15 : 1, obra = { Residencial: 20 + a / 7, Interiores: 6 + a / 14, Comercial: 10 + a / 9, Retrofit: 14 + a / 7 }[t];
+  const s = [3 + a / 120, 4 + a / 60, 6 + a / 40].map(v => Math.round(v * k)).concat(f.ate.value === 'obra' ? Math.round(obra) : 0), tot = s.reduce((x, y) => x + y), ini = new Date(+$('ini').value), fim = new Date(ini.getTime() + tot * 6048e5), m = Math.round(tot / 4.35);
+  $('aN').textContent = a + ' m²'; let p = 0; [...$('crono').querySelectorAll('.f')].forEach((l, i) => { l.style.display = s[i] ? '' : 'none'; l.querySelector('small').textContent = s[i] + ' semanas'; const b = l.querySelector('i'); b.style.left = p / tot * 100 + '%'; b.style.width = s[i] / tot * 100 + '%'; p += s[i]; });
+  const [x, y] = $('crono').querySelectorAll('.eixo span'); x.textContent = mes(ini); y.textContent = mes(fim);
+  $('fim').textContent = (s[3] ? 'Pronto em ' : 'Projeto pronto em ') + mes(fim); $('total').textContent = 'São cerca de ' + m + (m === 1 ? ' mês' : ' meses') + ' de trabalho' + (s[3] ? ', e a obra leva ' + Math.round(s[3] / tot * 100) + '% desse tempo.' : ', sem contar a obra.');
+  resumo = 'Projeto ' + t.toLowerCase() + ' de ' + a + ' m², ' + (s[3] ? 'com obra' : 'só o projeto') + '. Quero começar em ' + mes(ini) + '. Estimativa do site: ' + mes(fim) + '.';
+}
+f.addEventListener('input', conta); f.onsubmit = e => e.preventDefault(); conta();
+$('levar').onclick = () => { try { sessionStorage.setItem('atelier-resumo', resumo); } catch {} location.href = 'index.html#contato'; };
+</script>
+<a href="../index.html" class="volta-portfolio" style="position:fixed;left:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;background:#1d1b18;color:#e3dccd;font:500 .85rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transition:transform .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">← Voltar ao portfólio</a>
+</body>
+</html>

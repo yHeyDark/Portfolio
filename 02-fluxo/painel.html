@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel · Fluxo</title>
+<meta name="description" content="Veja para onde o dinheiro foi, por categoria e por dia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Principal"><a href="index.html" class="logo logo-app" aria-label="Fluxo, página inicial"><i></i>fluxo</a><div class="abas"><a href="painel.html" aria-current="page">Painel</a><a href="metas.html">Metas</a></div><a href="abrir-conta.html" class="btn btn-lima">Abrir conta</a></nav></header>
+<main class="pg"><div class="wrap">
+
+<h1>Dezembro, até aqui</h1>
+<div class="painel">
+  <div class="lado">
+    <div class="linha-topo"><span>Saldo na conta</span><button class="txt" id="olho" aria-pressed="false">Esconder valores</button></div>
+    <div class="num saldo-g" data-v="12480.32"></div>
+    <dl class="par"><div><dt>Entrou</dt><dd class="num" id="ent"></dd></div><div><dt>Saiu</dt><dd class="num" id="sai"></dd></div></dl>
+    <h2 style="margin-top:2.8rem">Para onde foi</h2>
+    <ul class="cats" id="cats"></ul>
+  </div>
+  <section style="padding:0" aria-labelledby="tm">
+    <div class="linha-topo"><h2 id="tm">Movimentações</h2><button class="txt" id="limpar" hidden>Limpar filtro</button></div>
+    <div class="busca"><div><input type="search" id="q" placeholder="Buscar por nome, como mercado" aria-label="Buscar movimentações"></div></div>
+    <p class="apoio" id="achou" aria-live="polite" style="margin:0"></p>
+    <div id="lista"></div>
+  </section>
+</div>
+</div></main>
+<footer><div class="wrap"><span>© 2026 Fluxo · Projeto conceitual de portfólio</span><span>Dados fictícios, salvos só neste navegador</span></div></footer>
+<div class="aviso" id="aviso" role="status"></div>
+<script>
+const $ = i => document.getElementById(i);
+const brl = (v, c = 2) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let avisoT; const avisar = m => { $('aviso').textContent = m; $('aviso').classList.add('on'); clearTimeout(avisoT); avisoT = setTimeout(() => $('aviso').classList.remove('on'), 3000); };
+const CAT = {
+  moradia: ['Moradia', '#c8f44a', 1800, '<path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/>'],
+  mercado: ['Mercado', '#7cc4ff', 1100, '<path d="M3 4h3l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>'],
+  lazer: ['Lazer', '#e9d8ff', 600, '<path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v10"/>'],
+  transporte: ['Transporte', '#ff7a59', 500, '<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 17v3M16 17v3"/>'],
+  entrada: ['Entrada', '#c8f44a', 0, '<path d="M12 4v14M6 12l6 6 6-6"/>']
+};
+const MOV = [[21, 'Mercado Bom Dia', 'mercado', -186.4], [21, 'Ônibus', 'transporte', -10.6], [20, 'Cinema Aurora', 'lazer', -64], [20, 'Pizzaria Bella', 'lazer', -62], [19, 'Posto Central', 'transporte', -180], [18, 'Conta de luz', 'moradia', -142.9], [16, 'Feira de quarta', 'mercado', -73.5], [15, 'Freela da Lia', 'entrada', 850], [14, 'Show na praça', 'lazer', -120], [12, 'Mercado Bom Dia', 'mercado', -312.75], [10, 'Internet', 'moradia', -99.9], [9, 'Corrida de aplicativo', 'transporte', -28.4], [8, 'Presente da Bia', 'lazer', -140], [6, 'Streaming', 'lazer', -21.9], [5, 'Salário', 'entrada', 6400], [5, 'Aluguel', 'moradia', -1350], [4, 'Padaria do Zé', 'mercado', -38.2], [3, 'Farmácia', 'mercado', -57.3], [2, 'Bilhete mensal', 'transporte', -190]].map(([d, n, c, v]) => ({ d, n, c, v }));
+let cat = '', oculto = false; try { oculto = localStorage.getItem('fluxo-oculto') === '1'; } catch {}
+const val = v => oculto ? 'R$ ••••' : brl(Math.abs(v)), limpo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function pintar() {
+  document.querySelector('[data-v]').textContent = val(12480.32); $('ent').textContent = val(MOV.filter(m => m.v > 0).reduce((s, m) => s + m.v, 0)); $('sai').textContent = val(MOV.filter(m => m.v < 0).reduce((s, m) => s + m.v, 0));
+  $('olho').textContent = oculto ? 'Mostrar valores' : 'Esconder valores'; $('olho').setAttribute('aria-pressed', oculto);
+  $('cats').innerHTML = Object.entries(CAT).filter(([k]) => k !== 'entrada').map(([k, [n, cor, lim]]) => { const g = -MOV.filter(m => m.c === k).reduce((s, m) => s + m.v, 0), p = Math.round(g / lim * 100); return '<li><button data-c="' + k + '" aria-pressed="' + (cat === k) + '"><b>' + n + '</b><span class="num">' + val(g) + '</span><span class="tr"><i style="width:' + Math.min(100, p) + '%;background:' + cor + '"></i></span><span class="lim' + (p >= 80 ? ' alto' : '') + '">' + p + '% do limite' + (oculto ? '' : ' de ' + brl(lim, 0)) + (p >= 80 ? '. Vá com calma.' : '') + '</span></button></li>'; }).join('');
+  const q = limpo($('q').value.trim()), l = MOV.filter(m => (!cat || m.c === cat) && (!q || limpo(m.n + ' ' + CAT[m.c][0]).includes(q)));
+  $('limpar').hidden = !cat && !q; $('achou').textContent = cat || q ? l.length + (l.length === 1 ? ' movimentação' : ' movimentações') + (cat ? ' em ' + CAT[cat][0].toLowerCase() : '') + (q ? ' com “' + $('q').value.trim() + '”' : '') : '';
+  const dias = [...new Set(l.map(m => m.d))];
+  $('lista').innerHTML = dias.length ? dias.map(d => '<h3 class="dia">' + new Date(2026, 11, d).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) + '</h3><ul class="mov">' + l.filter(m => m.d === d).map(m => '<li><span class="ico" style="background:' + CAT[m.c][1] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CAT[m.c][3] + '</svg></span><div><b>' + m.n + '</b><small>' + CAT[m.c][0] + '</small></div><span class="num v' + (m.v > 0 ? ' e' : '') + '">' + (m.v > 0 ? '+ ' : '− ') + val(m.v) + '</span></li>').join('') + '</ul>').join('') : '<p class="nada">Nada por aqui com esse filtro. Tente outra palavra ou limpe o filtro.</p>';
+}
+$('cats').onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = cat === b.dataset.c ? '' : b.dataset.c; const k = b.dataset.c; pintar(); document.querySelector('[data-c="' + k + '"]').focus({ preventScroll: true }); };
+$('q').oninput = pintar; $('limpar').onclick = () => { cat = ''; $('q').value = ''; pintar(); $('q').focus(); };
+$('olho').onclick = () => { oculto = !oculto; try { localStorage.setItem('fluxo-oculto', oculto ? '1' : '0'); } catch {} pintar(); };
+pintar();
+</script>
+<a href="../index.html" class="volta-portfolio" style="position:fixed;left:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;background:#1d1b18;color:#e3dccd;font:500 .85rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transition:transform .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">← Voltar ao portfólio</a>
+</body>
+</html>

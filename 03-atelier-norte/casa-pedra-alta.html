@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Pedra Alta · Atelier Norte</title>
+<meta name="description" content="Casa em Gramado desenhada a partir do caminho do sol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo">Atelier Norte<sup>arq.</sup></a>
+    <div class="nav-links">
+      <a href="index.html#projetos"><span data-t="Projetos">Projetos</span></a>
+      <a href="estudio.html"><span data-t="Estúdio">Estúdio</span></a>
+      <a href="seu-projeto.html"><span data-t="Planejar">Planejar</span></a>
+      <a href="index.html#servicos" class="so-largo"><span data-t="Serviços">Serviços</span></a>
+      <a href="index.html#contato" class="so-largo"><span data-t="Contato">Contato</span></a>
+    </div>
+    <span class="clock" >Porto Alegre</span>
+  </nav>
+</header>
+<main class="pg">
+
+<div class="wrap abre"><h1>Casa <span class="serif">Pedra Alta</span></h1><p class="texto">Uma casa em Gramado desenhada a partir do caminho do sol. Mude a hora e veja a luz andar.</p></div>
+<div class="cena"><svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Desenho da casa vista do jardim, com o leste à direita. A luz muda com a hora escolhida.">
+<rect id="ceu" width="1600" height="760"/><circle id="sol" r="46" fill="#fff3d9"/><path id="morro" d="M0 560 Q400 480 800 530 T1600 505 V760 H0Z" fill="#8f8270"/>
+<rect y="655" width="1600" height="105" fill="#6f6556"/><polygon id="sombra" fill="#1d1a16" opacity=".35"/>
+<rect x="1190" y="450" width="210" height="208" fill="#d8d0c3"/><rect x="1246" y="500" width="96" height="96" fill="#2f2a26"/><rect class="luz" x="1246" y="500" width="96" height="96" fill="#f3b765"/>
+<rect x="360" y="350" width="840" height="308" fill="#f1ede6"/><rect x="320" y="318" width="920" height="36" fill="#2a2622"/>
+<rect x="430" y="404" width="380" height="254" fill="#332d28"/><polygon id="raio" fill="#f2c892" opacity="0"/><rect class="luz" x="430" y="404" width="380" height="254" fill="#f3b765"/><g stroke="#f1ede6" stroke-width="5"><path d="M557 404V658M683 404V658"/></g><path d="M470 658v-52h130v52M480 606v-28h110v28" fill="none" stroke="#1d1a16" stroke-width="6"/>
+<rect x="870" y="404" width="270" height="140" fill="#332d28"/><rect class="luz" x="870" y="404" width="270" height="140" fill="#f3b765"/><path d="M1005 404V544" stroke="#f1ede6" stroke-width="5"/>
+<g fill="none" stroke="#a79c8b" stroke-width="2"><path d="M870 580h330M870 620h330M930 544v36M1040 544v36M1130 544v36M900 580v40M985 580v40M1090 580v40M940 620v38M1060 620v38"/></g>
+<g id="mato" fill="#4b5a3a"><path d="M150 662c-60-70-40-190 20-240 60 50 90 170 30 240z"/><path d="M250 662c-36-40-30-120 10-150 40 30 50 110 16 150z"/><path d="M1470 662c-44-60-34-150 14-190 48 40 66 130 22 190z"/></g>
+<rect id="noite" width="1600" height="760" fill="#141a2c" opacity="0" style="mix-blend-mode:multiply"/><g id="acesas" opacity="0"><rect x="432" y="406" width="123" height="250" fill="#f3b765" opacity=".55"/><rect x="560" y="406" width="121" height="250" fill="#f3b765" opacity=".55"/><rect x="686" y="406" width="122" height="250" fill="#f3b765" opacity=".55"/><rect x="872" y="406" width="130" height="136" fill="#f3b765" opacity=".55"/></g></svg></div>
+<div class="wrap">
+  <div class="sol"><output id="hora" for="h"></output><div><label for="h">Hora do dia</label><input type="range" id="h" min="6" max="20" step="0.25" value="16.5"></div><p id="fala"></p></div>
+  <section class="duas"><div><h2>A casa segue o <span class="serif">sol</span></h2><ul class="comodos" id="comodos"><li><button data-i="0" aria-pressed="false">Estar<span>96 m²</span></button></li><li><button data-i="1" aria-pressed="false">Varanda<span>70 m²</span></button></li><li><button data-i="2" aria-pressed="false">Cozinha e jantar<span>64 m²</span></button></li><li><button data-i="3" aria-pressed="false">Pátio<span>48 m²</span></button></li><li><button data-i="4" aria-pressed="false">Serviço<span>22 m²</span></button></li><li><button data-i="5" aria-pressed="false">Suíte<span>44 m²</span></button></li><li><button data-i="6" aria-pressed="false">Quarto 1<span>26 m²</span></button></li><li><button data-i="7" aria-pressed="false">Quarto 2<span>26 m²</span></button></li><li><button data-i="8" aria-pressed="false">Circulação<span>24 m²</span></button></li></ul></div>
+  <div class="planta"><svg viewBox="-6 -6 912 526" role="img" aria-label="Planta da casa com norte para cima. Os cômodos estão na lista ao lado."><rect class="c" data-i="0" x="0" y="0" width="356" height="277"/><rect class="c fora" data-i="1" x="0" y="277" width="356" height="203"/><rect class="c" data-i="2" x="356" y="0" width="287" height="229"/><rect class="c fora" data-i="3" x="356" y="229" width="287" height="172"/><rect class="c" data-i="4" x="356" y="401" width="287" height="79"/><rect class="c" data-i="5" x="643" y="0" width="257" height="176"/><rect class="c" data-i="6" x="643" y="176" width="257" height="104"/><rect class="c" data-i="7" x="643" y="280" width="257" height="104"/><rect class="c" data-i="8" x="643" y="384" width="257" height="96"/><text data-t="0" x="18" y="34">Estar</text><text data-t="1" x="18" y="311">Varanda</text><text data-t="2" x="374" y="34">Cozinha e jantar</text><text data-t="3" x="374" y="263">Pátio</text><text data-t="4" x="374" y="435">Serviço</text><text data-t="5" x="661" y="34">Suíte</text><text data-t="6" x="661" y="210">Quarto 1</text><text data-t="7" x="661" y="314">Quarto 2</text><text data-t="8" x="661" y="418">Circulação</text><text x="0" y="512" style="fill:var(--cinza)">Oeste, pôr do sol</text><text x="900" y="512" text-anchor="end" style="fill:var(--cinza)">Leste, nascer do sol</text></svg><p class="sobre-c" id="sobre" aria-live="polite"></p></div></section>
+  <section><h2>Ficha do projeto</h2><dl class="fic"><div><dt>Local</dt><dd>Gramado, RS</dd></div><div><dt>Conclusão</dt><dd>2025</dd></div><div><dt>Área</dt><dd>420 m²</dd></div><div><dt>Terreno</dt><dd>1.900 m², com 6 m de desnível</dd></div><div><dt>Estrutura</dt><dd>Concreto e madeira laminada</dd></div><div><dt>Paredes</dt><dd>Basalto retirado do próprio terreno</dd></div></dl></section>
+  <section><div class="prox"><h2>Tem um terreno<br><span class="serif">esperando?</span></h2><a class="send" href="seu-projeto.html">Planejar meu projeto</a></div></section>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Atelier Norte</span><span>Projeto conceitual de portfólio</span><span>Instagram · Behance · LinkedIn</span></div></footer>
+<script>
+const $ = i => document.getElementById(i);
+const C = ["Fica a oeste para receber a última luz do dia. O pé-direito sobe 60 cm só aqui.","O beiral de dois metros segura o sol do verão e deixa entrar o do inverno.","Uma mesa só, de quatro metros. A família pediu para nunca mais comer em dois turnos.","Um jardim no meio da casa. Todo cômodo tem uma janela para ele ou para o vale.","Lavanderia e depósito com porta direta para o quintal.","A leste, para acordar com o sol e não com o despertador.","Pensado para virar escritório quando os filhos saírem de casa.","A janela baixa deixa ver o jardim deitado na cama.","Paredes de pedra da própria obra. Guarda calor à tarde e devolve à noite."];
+const CEU = [[6, '#c99a86'], [8, '#d9cdbb'], [12, '#cbd5d6'], [16, '#d9cdb0'], [18, '#d48f5f'], [19, '#6b5a68'], [20, '#262c44']];
+const mist = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+function luz() {
+  const h = +$('h').value, k = Math.max(0, CEU.findIndex((c, i) => i < CEU.length - 1 && h <= CEU[i + 1][0])), a = CEU[k], b = CEU[k + 1], t = lim((h - 6) / 13), alt = Math.sin(Math.PI * t), x = 1480 - 1360 * t, y = 540 - 440 * alt;
+  $('ceu').setAttribute('fill', mist(a[1], b[1], (h - a[0]) / (b[0] - a[0]))); $('sol').setAttribute('cx', x); $('sol').setAttribute('cy', h > 19 ? 640 : y); $('sol').style.opacity = h > 18.9 ? 0 : 1;
+  const dx = lim((780 - x) * .34 / Math.max(.22, alt), -620, 620), dy = 18 + 62 * alt; $('sombra').setAttribute('points', '360,658 1400,658 ' + (1400 + dx) + ',' + (658 + dy) + ' ' + (360 + dx) + ',' + (658 + dy)); $('sombra').style.opacity = h > 18.6 ? 0 : .35;
+  const tarde = lim((h - 14) / 2) * lim((19 - h) / 1); $('raio').style.opacity = tarde * .75; const c = lim((h - 14) / 5) * 240; $('raio').setAttribute('points', '430,' + (500 - c * .3) + ' ' + (520 + c) + ',658 430,658');
+  const n = lim((h - 17.8) / 1.6), am = lim((6.8 - h) / .8); document.querySelectorAll('.luz').forEach(e => e.style.opacity = Math.max(n * .9, am * .25)); $('noite').style.opacity = Math.max(n * .62, am * .25); $('acesas').style.opacity = n;
+  const txt = Math.floor(h) + ':' + String(Math.round(h % 1 * 60)).padStart(2, '0'); $('hora').textContent = txt; $('h').setAttribute('aria-valuetext', txt);
+  $('fala').textContent = h < 8 ? 'O sol nasce do lado dos quartos. Quem madruga ganha a melhor vista.' : h < 11 ? 'A manhã esquenta a parede de pedra, que vai guardar esse calor até a noite.' : h < 14 ? 'Com o sol alto, o beiral faz sombra. A casa fica fresca sem ar-condicionado.' : h < 16 ? 'A luz vira para oeste e começa a entrar na sala, rente ao piso.' : h < 18.5 ? 'A melhor hora. A sala inteira fica cor de mel, e foi por isso que ela ficou deste lado.' : 'O sol se foi e a casa vira lanterna. A pedra devolve o calor do dia.';
+}
+$('h').oninput = luz; luz();
+function comodo(i) { document.querySelectorAll('.c,[data-t]').forEach(e => e.classList.toggle('on', (e.dataset.i ?? e.dataset.t) == i)); document.querySelectorAll('#comodos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i)); $('sobre').textContent = C[i]; }
+document.querySelectorAll('[data-i]').forEach(e => e.addEventListener('click', () => comodo(e.dataset.i))); comodo(0);
+</script>
+<a href="../index.html" class="volta-portfolio" style="position:fixed;left:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;background:#1d1b18;color:#e3dccd;font:500 .85rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transition:transform .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">← Voltar ao portfólio</a>
+</body>
+</html>

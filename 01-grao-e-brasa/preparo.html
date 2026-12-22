@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como preparar · Grão & Brasa</title>
+<meta name="description" content="Guia de preparo com medidas e cronômetro para coado, prensa e AeroPress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header id="top" class="solid">
+  <nav class="wrap">
+    <a href="index.html" class="logo">Grão <span>&amp;</span> Brasa</a>
+    <div class="links" id="links">
+      <a href="index.html#origens">Origens</a>
+      <a href="index.html#processo">Processo</a>
+      <a href="preparo.html">Preparo</a>
+      <a href="index.html#assinatura">Assinatura</a>
+      <a href="index.html#contato">Contato</a>
+    </div>
+    <div class="nav-fim"><a href="sacola.html" class="btn btn-dark" data-sacola>Sacola <span class="cart-count">0</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin:auto"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  </nav>
+</header>
+<main class="pg"><div class="wrap">
+
+<h1>Hoje o café sai <em>bom</em>.</h1>
+<p class="lead">Escolha o método e quantas xícaras quer. A conta e o relógio ficam com a gente.</p>
+<div class="prep">
+  <div>
+    <form id="escolha">
+      <fieldset style="margin-top:0"><legend>Método</legend><div class="ops"><label><input type="radio" name="m" value="coado" checked><span>Coado</span></label><label><input type="radio" name="m" value="prensa"><span>Prensa francesa</span></label><label><input type="radio" name="m" value="aeropress"><span>AeroPress</span></label></div></fieldset>
+      <fieldset><legend><label for="xic">Xícaras: <output id="xicN">2</output></label></legend><input type="range" id="xic" min="1" max="4" value="2"></fieldset>
+    </form>
+    <dl class="medidas"><div><dt>de café</dt><dd id="g"></dd></div><div><dt>de água</dt><dd id="ml"></dd></div><div><dt>de temperatura</dt><dd id="temp"></dd></div></dl>
+    <p class="miudo" id="moagem"></p>
+    <ol class="passos" id="passos"></ol>
+  </div>
+  <div class="palco">
+    <svg class="jarra" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="corpo"><path d="M52 40h96l14 126a16 16 0 0 1-16 18H54a16 16 0 0 1-16-18z"/></clipPath></defs><path d="M52 40h96l14 126a16 16 0 0 1-16 18H54a16 16 0 0 1-16-18z" fill="#4a2f22"/><g clip-path="url(#corpo)"><rect class="cafe-nivel" id="nivel" x="30" y="60" width="140" height="130" fill="#c26a3d"/></g><path d="M52 40h96l14 126a16 16 0 0 1-16 18H54a16 16 0 0 1-16-18z" fill="none" stroke="#f4ecdf" stroke-width="4"/><path d="M152 70c40-4 44 62 8 66" fill="none" stroke="#f4ecdf" stroke-width="7" stroke-linecap="round"/><path d="M44 36h112" stroke="#f4ecdf" stroke-width="7" stroke-linecap="round"/></svg>
+    <div class="tempo" id="tempo" role="timer">0:00</div>
+    <p class="agora" id="agora" aria-live="polite"></p>
+    <div class="controles"><button class="btn btn-dark" id="ir">Começar</button><button class="btn btn-line" id="zerar">Recomeçar</button></div>
+  </div>
+</div>
+</div></main>
+<footer id="contato">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="logo">Grão <span>&amp;</span> Brasa</a>
+        <p style="color:rgba(244,236,223,.7);margin-top:1rem;max-width:22rem">Receba novidades de safra e convites para cuppings abertos.</p>
+        <form class="news" onsubmit="event.preventDefault();toast('Inscrição confirmada');this.reset()">
+          <input type="email" placeholder="seu@email.com" required aria-label="E-mail">
+          <button aria-label="Inscrever">→</button>
+        </form>
+      </div>
+      <div><h4>Loja</h4><ul><li><a href="index.html#origens">Cafés</a></li><li><a href="preparo.html">Métodos de preparo</a></li><li><a href="sacola.html">Sacola</a></li></ul></div>
+      <div><h4>Casa</h4><ul><li><a href="index.html#processo">Nossa história</a></li><li><a href="index.html#assinatura">Clube de assinatura</a></li></ul></div>
+      <div><h4>Visite</h4><ul><li>R. das Acácias, 214</li><li>Belo Horizonte · MG</li><li>Ter–Dom · 8h às 19h</li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Grão & Brasa</span><span>Projeto conceitual de portfólio</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="loja.js"></script>
+<script>
+const M = {
+  coado: { ml: 200, razao: 15, temp: '93 °C', moagem: 'Moagem média, como areia grossa.', fim: 180, passos: [[0, 'Molhe o pó', ml => 'Despeje ' + Math.round(ml * .15) + ' ml em círculos e espere. O café vai inchar.'], [35, 'Primeira água', ml => 'Suba até ' + Math.round(ml * .6) + ' ml, sempre do centro para fora.'], [80, 'Segunda água', ml => 'Complete até ' + ml + ' ml.'], [130, 'Deixe escorrer', () => 'Sem pressa. Se passar de 3 minutos, a moagem está fina demais.']] },
+  prensa: { ml: 220, razao: 14, temp: '95 °C', moagem: 'Moagem grossa, como sal grosso.', fim: 270, passos: [[0, 'Água toda de uma vez', ml => 'Despeje ' + ml + ' ml e deixe a tampa apoiada, sem apertar.'], [60, 'Quebre a crosta', () => 'Mexa de leve com uma colher, só três voltas.'], [240, 'Desça o êmbolo', () => 'Devagar, contando até vinte.']] },
+  aeropress: { ml: 200, razao: 14, temp: '88 °C', moagem: 'Moagem média fina, como açúcar.', fim: 120, passos: [[0, 'Água e mistura', ml => 'Despeje ' + ml + ' ml e mexa por 10 segundos.'], [15, 'Tampe e espere', () => 'Encaixe o êmbolo para segurar o calor.'], [90, 'Pressione', () => 'Firme e constante, por uns 30 segundos. Pare no chiado.']] }
+};
+const $ = i => document.getElementById(i), f = $('escolha'), mm = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const pedido = new URLSearchParams(location.search).get('m'); if (M[pedido]) f.m.value = pedido;
+let seg = 0, inicio = 0, relogio = null, ultimo = -2;
+const metodo = () => M[f.m.value], agua = () => metodo().ml * $('xic').value;
+function medidas() {
+  const m = metodo(), ml = agua();
+  $('xicN').textContent = $('xic').value; $('g').textContent = Math.round(ml / m.razao) + ' g'; $('ml').textContent = ml + ' ml'; $('temp').textContent = m.temp; $('moagem').textContent = m.moagem;
+  $('passos').innerHTML = m.passos.map(([t, n, d]) => '<li><time>' + mm(t) + '</time><div><b>' + n + '</b><p>' + d(ml) + '</p></div></li>').join(''); ultimo = -2; pintar();
+}
+function pintar() {
+  const m = metodo(), fim = seg >= m.fim, parado = !relogio && seg === 0, i = parado ? -1 : fim ? m.passos.length : m.passos.filter(p => p[0] <= seg).length - 1;
+  $('tempo').textContent = mm(seg); $('nivel').style.transform = 'translateY(' + 130 * (1 - Math.min(1, seg / m.fim)) + 'px)';
+  if (i !== ultimo) { ultimo = i; [...$('passos').children].forEach((li, k) => { li.className = k < i ? 'feito' : k === i ? 'on' : ''; k === i ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+    $('agora').textContent = parado ? 'Deixe tudo à mão: leva ' + mm(m.fim) + ' minutos.' : fim ? 'Pronto. Sirva agora, enquanto está quente.' : m.passos[i][1] + '. ' + m.passos[i][2](agua()); }
+}
+function parar() { clearInterval(relogio); relogio = null; $('ir').textContent = seg ? 'Continuar' : 'Começar'; }
+$('ir').onclick = () => { if (relogio) return parar(); if (seg >= metodo().fim) seg = 0; inicio = Date.now() - seg * 1000; $('ir').textContent = 'Pausar'; relogio = setInterval(() => { seg = Math.min(metodo().fim, Math.floor((Date.now() - inicio) / 1000)); if (seg >= metodo().fim) { parar(); $('ir').textContent = 'Fazer outro'; } pintar(); }, 250); pintar(); };
+$('zerar').onclick = () => { seg = 0; parar(); pintar(); };
+f.addEventListener('input', e => { if (e.target.name === 'm') { seg = 0; parar(); } medidas(); });
+medidas();
+</script>
+<a href="../index.html" class="volta-portfolio" style="position:fixed;left:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;background:#1d1b18;color:#e3dccd;font:500 .85rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transition:transform .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">← Voltar ao portfólio</a>
+</body>
+</html>

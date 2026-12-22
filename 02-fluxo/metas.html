@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metas · Fluxo</title>
+<meta name="description" content="Crie uma meta e descubra quanto guardar por semana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Principal"><a href="index.html" class="logo logo-app" aria-label="Fluxo, página inicial"><i></i>fluxo</a><div class="abas"><a href="painel.html">Painel</a><a href="metas.html" aria-current="page">Metas</a></div><a href="abrir-conta.html" class="btn btn-lima">Abrir conta</a></nav></header>
+<main class="pg"><div class="wrap">
+
+<h1>Metas com nome e data</h1>
+<p class="apoio">Diga o que você quer e para quando. A conta de quanto guardar por semana é nossa.</p>
+<div class="metas-g">
+  <div><ul class="lista-m" id="lista"></ul><p class="nada" id="nada" hidden>Nenhuma meta ainda. Comece por uma pequena: dá mais vontade de continuar.</p></div>
+  <form class="nova" id="nova" novalidate>
+    <h2>Nova meta</h2>
+    <div class="campo"><label for="n">O que você quer?</label><input type="text" id="n" maxlength="40" placeholder="Violão novo" aria-describedby="eN"><p class="erro" id="eN"></p></div>
+    <div class="campo"><label for="v">Quanto custa, em reais?</label><input type="number" id="v" min="10" max="1000000" step="10" inputmode="numeric" placeholder="1200" aria-describedby="eV"><p class="erro" id="eV"></p></div>
+    <div class="campo"><label for="d">Para quando?</label><input type="date" id="d" aria-describedby="eD"><p class="erro" id="eD"></p></div>
+    <p class="conta" id="conta" aria-live="polite"></p>
+    <button class="btn btn-lima">Criar meta</button>
+  </form>
+</div>
+</div></main>
+<footer><div class="wrap"><span>© 2026 Fluxo · Projeto conceitual de portfólio</span><span>Dados fictícios, salvos só neste navegador</span></div></footer>
+<div class="aviso" id="aviso" role="status"></div>
+<script>
+const $ = i => document.getElementById(i);
+const brl = (v, c = 2) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let avisoT; const avisar = m => { $('aviso').textContent = m; $('aviso').classList.add('on'); clearTimeout(avisoT); avisoT = setTimeout(() => $('aviso').classList.remove('on'), 3000); };
+const dia = 864e5, iso = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const daqui = n => iso(Date.now() + n * dia), quando = s => new Date(s + 'T12:00');
+const semanas = s => Math.max(1, Math.ceil((quando(s) - Date.now()) / dia / 7));
+let metas; try { metas = JSON.parse(localStorage.getItem('fluxo-metas')); } catch {}
+if (!Array.isArray(metas)) metas = [{ id: 1, n: 'Viagem para Paraty', v: 4700, g: 3200, d: daqui(120) }, { id: 2, n: 'Reserva de emergência', v: 10000, g: 8900, d: daqui(200) }];
+const gravar = () => { try { localStorage.setItem('fluxo-metas', JSON.stringify(metas)); } catch {} };
+const CURVA = 'M4 30 C60 4 110 44 170 22 S290 6 340 26 S450 40 496 14';
+function pintar() {
+  $('nada').hidden = metas.length > 0; $('lista').hidden = !metas.length;
+  $('lista').innerHTML = metas.map(m => { const p = Math.min(1, m.g / m.v), falta = Math.max(0, m.v - m.g), passou = quando(m.d) < Date.now() - dia, s = Math.min(falta, Math.ceil(falta / semanas(m.d)));
+    return '<li data-id="' + m.id + '"><div class="cab"><h2>' + esc(m.n) + '</h2><span class="num">' + brl(m.g, 0) + ' de ' + brl(m.v, 0) + '</span></div><div class="caminho" role="img" aria-label="' + Math.round(p * 100) + '% guardado"><svg viewBox="0 0 500 44" preserveAspectRatio="none" fill="none" stroke-width="7" stroke-linecap="round"><path class="ch" d="' + CURVA + '"/>' + (p > 0 ? '<path class="fe" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="' + (100 - p * 100) + '" d="' + CURVA + '"/>' : '') + '</svg></div><p>' + (!falta ? 'Chegou lá. Pode comemorar.' : passou ? 'O prazo passou e faltam ' + brl(falta, 0) + '. Tudo bem: guarde no seu ritmo.' : 'Guardando ' + brl(s, 0) + ' por semana, você chega em ' + quando(m.d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) + '.') + '</p><div class="ac">' + (falta ? '<button class="btn btn-ghost" data-a="g" data-s="' + s + '">Guardar ' + brl(s, 0) + '</button>' : '') + '<button class="txt" data-a="x">Apagar</button></div></li>'; }).join('');
+}
+$('lista').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; const id = +b.closest('li').dataset.id, k = metas.findIndex(m => m.id === id), m = metas[k];
+  if (b.dataset.a === 'g') { const antes = Math.min(100, m.g / m.v * 100); m.g = Math.min(m.v, m.g + +b.dataset.s); gravar(); pintar(); const l = document.querySelector('[data-id="' + id + '"] .fe'), fim = l.getAttribute('stroke-dashoffset'); l.style.strokeDashoffset = 100 - antes; l.getBoundingClientRect(); l.style.strokeDashoffset = fim; avisar(m.g >= m.v ? 'Meta completa: ' + m.n : 'Guardado em ' + m.n); (document.querySelector('[data-id="' + id + '"] [data-a]')).focus(); }
+  else { metas.splice(k, 1); gravar(); pintar(); $('aviso').innerHTML = 'Meta apagada. '; const d = document.createElement('button'); d.className = 'txt'; d.style.color = 'inherit'; d.textContent = 'Desfazer'; d.onclick = () => { metas.splice(k, 0, m); gravar(); pintar(); $('aviso').classList.remove('on'); }; $('aviso').append(d); $('aviso').classList.add('on'); clearTimeout(avisoT); avisoT = setTimeout(() => $('aviso').classList.remove('on'), 6000); d.focus(); } };
+$('d').min = daqui(7);
+const erros = () => ({ N: $('n').value.trim() ? '' : 'Dê um nome para a meta.', V: +$('v').value >= 10 && +$('v').value <= 1e6 ? '' : 'Digite um valor entre R$ 10 e R$ 1 milhão.', D: $('d').value && $('d').value >= $('d').min ? '' : 'Escolha uma data a partir da semana que vem.' });
+const mostrar = (k, t) => { $('e' + k).textContent = t; $(k.toLowerCase()).setAttribute('aria-invalid', !!t); };
+function conta() { const e = erros(); if (e.V || e.D) return $('conta').textContent = 'Preencha o valor e a data para ver quanto guardar.'; const s = semanas($('d').value); $('conta').innerHTML = 'São ' + s + (s === 1 ? ' semana' : ' semanas') + '. Guarde <b>' + brl(Math.ceil($('v').value / s), 0) + ' por semana</b> e pronto.'; }
+$('nova').addEventListener('input', e => { conta(); const k = e.target.id.toUpperCase(); if ($('e' + k).textContent) mostrar(k, erros()[k]); });
+$('nova').onsubmit = ev => { ev.preventDefault(); const e = erros(); Object.entries(e).forEach(([k, t]) => mostrar(k, t)); const p = Object.keys(e).find(k => e[k]); if (p) return $(p.toLowerCase()).focus(); metas.unshift({ id: Date.now(), n: $('n').value.trim(), v: +$('v').value, g: 0, d: $('d').value }); gravar(); pintar(); ev.target.reset(); conta(); avisar('Meta criada'); };
+pintar(); conta();
+</script>
+<a href="../index.html" class="volta-portfolio" style="position:fixed;left:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;background:#1d1b18;color:#e3dccd;font:500 .85rem/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transition:transform .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">← Voltar ao portfólio</a>
+</body>
+</html>
